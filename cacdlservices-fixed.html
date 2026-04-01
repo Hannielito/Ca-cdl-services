@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CA CDL Services | California's #1 CDL Training School</title>
+<meta name="description" content="Get your Class A or B CDL license in 2 weeks. 100% pass rate. Stockton, Sacramento, Modesto & all Northern California.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────
+   ROOT & RESET
+───────────────────────────────────── */
+:root{
+  --ink:#06090f;
+  --steel:#0b1422;
+  --mid:#111d33;
+  --panel:#0e1928;
+  --blue:#0057ff;
+  --electric:#00aaff;
+  --gold:#f5a623;
+  --white:#f2f4f8;
+  --muted:#7a8fa8;
+  --glass:rgba(255,255,255,0.03);
+  --gb:rgba(255,255,255,0.07);
+  --r:14px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--ink);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;cursor:none}
+
+/* ─── CURSOR ─── */
+#cur{width:10px;height:10px;background:var(--electric);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s}
+#cur-r{width:34px;height:34px;border:1px solid rgba(0,170,255,.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .14s ease-out}
+@media(hover:none){#cur,#cur-r{display:none}body{cursor:auto}}
+
+/* ─── NOISE ─── */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.35}
+
+/* ─── PAGE SYSTEM ─── */
+.page{display:none;min-height:100vh;position:relative;z-index:1}
+.page.active{display:block}
+
+/* ─── NAVBAR ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(6,9,15,.75);backdrop-filter:blur(22px);border-bottom:1px solid var(--gb);transition:background .4s}
+nav.scrolled{background:rgba(6,9,15,.96)}
+.nav-logo{display:flex;align-items:center;gap:12px;cursor:pointer;text-decoration:none}
+.nav-logo img{width:52px;height:52px;object-fit:contain;border-radius:50%}
+.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:.08em;color:var(--white);line-height:1}
+.nav-brand span{color:var(--electric)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;transition:color .2s;cursor:pointer;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--electric);transition:width .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--white)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-cta{background:var(--blue) !important;color:#fff !important;padding:9px 20px;border-radius:8px;transition:background .3s !important}
+.nav-cta:hover{background:var(--electric) !important}
+.nav-cta::after{display:none !important}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.ham span{width:22px;height:2px;background:var(--white);border-radius:2px;transition:all .3s;display:block}
+
+/* ─── MOBILE MENU ─── */
+.mob-menu{position:fixed;inset:0;background:rgba(6,9,15,.97);backdrop-filter:blur(20px);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .35s}
+.mob-menu.open{opacity:1;pointer-events:all}
+.mob-menu a{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:.08em;color:var(--muted);text-decoration:none;transition:color .2s;cursor:pointer}
+.mob-menu a:hover{color:var(--white)}
+.mob-close{position:absolute;top:22px;right:22px;background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;transition:color .2s}
+.mob-close:hover{color:var(--white)}
+
+/* ─── STICKY PHONE ─── */
+.sticky-call{position:fixed;bottom:28px;right:28px;z-index:900}
+.call-btn{display:flex;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;padding:13px 22px;border-radius:100px;font-size:.85rem;font-weight:500;font-family:'DM Sans',sans-serif;box-shadow:0 6px 28px rgba(0,87,255,.4);transition:all .3s;animation:callPulse 3s infinite}
+@keyframes callPulse{0%,100%{box-shadow:0 6px 28px rgba(0,87,255,.4)}50%{box-shadow:0 6px 40px rgba(0,87,255,.7),0 0 0 8px rgba(0,87,255,.08)}}
+.call-btn:hover{background:var(--electric);transform:scale(1.04)}
+.call-icon{width:20px;height:20px}
+
+/* ─── REVEAL ─── */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease}
+.rv.vis{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}.rv.d5{transition-delay:.5s}
+
+/* ─── SECTION BASE ─── */
+.sec{padding:100px 5vw;position:relative}
+.sec-tag{display:inline-flex;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--electric);margin-bottom:.9rem;font-weight:500}
+.sec-tag::before{content:'';width:20px;height:1px;background:var(--electric)}
+h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.6rem,6vw,5rem);line-height:1;letter-spacing:.02em;margin-bottom:1.1rem}
+.sec-lead{font-size:1rem;color:var(--muted);max-width:540px;line-height:1.75;margin-bottom:3rem}
+
+/* ─── BUTTONS ─── */
+.btn-p{display:inline-flex;align-items:center;gap:9px;background:var(--blue);color:#fff;padding:14px 30px;border-radius:10px;font-size:.9rem;font-weight:500;text-decoration:none;font-family:'DM Sans',sans-serif;transition:all .3s;box-shadow:0 0 28px rgba(0,87,255,.28);cursor:pointer;border:none;letter-spacing:.02em}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 0 44px rgba(0,87,255,.5);background:var(--electric)}
+.btn-s{display:inline-flex;align-items:center;gap:9px;background:var(--glass);color:var(--white);padding:14px 30px;border-radius:10px;font-size:.9rem;font-weight:400;text-decoration:none;font-family:'DM Sans',sans-serif;border:1px solid var(--gb);transition:all .3s;cursor:pointer;letter-spacing:.02em}
+.btn-s:hover{border-color:rgba(0,170,255,.35);color:var(--electric);transform:translateY(-2px)}
+
+/* ─── MARQUEE ─── */
+.mq-wrap{overflow:hidden;border-top:1px solid var(--gb);border-bottom:1px solid var(--gb);padding:16px 0;background:var(--steel)}
+.mq-track{display:flex;gap:3.5rem;width:max-content;animation:mq 22s linear infinite}
+.mq-item{display:flex;align-items:center;gap:1rem;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.mq-item strong{color:var(--electric)}
+.mq-dot{width:5px;height:5px;background:var(--blue);border-radius:50%;flex-shrink:0}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─────────────────────────────────────
+   HOME PAGE
+───────────────────────────────────── */
+#page-home .hero{min-height:100vh;display:flex;align-items:center;padding:120px 5vw 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 75% 55%,rgba(0,87,255,.16) 0%,transparent 70%),radial-gradient(ellipse 45% 40% at 5% 85%,rgba(0,170,255,.07) 0%,transparent 60%),var(--ink)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,87,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,87,255,.04) 1px,transparent 1px);background-size:55px 55px;animation:gshift 18s linear infinite}
+@keyframes gshift{0%{background-position:0 0,0 0}100%{background-position:0 55px,55px 0}}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;animation:orbf 9s ease-in-out infinite}
+@keyframes orbf{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.04) translateY(-25px)}}
+
+/* ── TRUCK ANIMATION ── */
+.truck-lane{position:absolute;bottom:0;left:0;right:0;height:120px;overflow:hidden;pointer-events:none}
+.road-line{position:absolute;bottom:40px;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent 0%,rgba(0,87,255,.15) 10%,rgba(0,87,255,.15) 90%,transparent 100%)}
+.road-dashes{position:absolute;bottom:52px;left:0;right:0;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0,rgba(255,255,255,.06) 40px,transparent 40px,transparent 80px);animation:dashmove 1.5s linear infinite}
+@keyframes dashmove{from{background-position:0 0}to{background-position:80px 0}}
+.truck-wrap{position:absolute;bottom:30px;animation:truckdrive 18s linear infinite}
+@keyframes truckdrive{0%{left:-480px;opacity:0}5%{opacity:.22}88%{opacity:.22}95%{opacity:0}100%{left:110vw;opacity:0}}
+.truck-svg{width:440px;height:88px;opacity:.22}
+
+/* ── Hero content ── */
+.hero-content{position:relative;z-index:2;max-width:720px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--gb);border-radius:100px;padding:7px 16px;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--electric);margin-bottom:1.8rem;animation:fsu .8s ease both}
+.epulse{width:6px;height:6px;background:var(--electric);border-radius:50%;animation:ep 2s infinite}
+@keyframes ep{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.2rem,9vw,7.5rem);line-height:.95;letter-spacing:.02em;margin-bottom:1.4rem;animation:fsu .8s .12s ease both}
+h1 em{font-style:normal;display:block;background:linear-gradient(90deg,var(--electric),var(--blue),var(--electric));background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3.5s linear infinite}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.hero-sub{font-size:1.08rem;color:var(--muted);line-height:1.75;max-width:500px;margin-bottom:2.4rem;animation:fsu .8s .25s ease both}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;animation:fsu .8s .4s ease both}
+.hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap;animation:fsu .8s .55s ease both;padding-top:2rem;border-top:1px solid var(--gb)}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:2.3rem;color:var(--white);line-height:1}
+.stat-n span{color:var(--electric)}
+.stat-l{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+@keyframes fsu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* Float cards */
+.fc{position:absolute;z-index:2;background:rgba(11,20,34,.92);border:1px solid var(--gb);border-radius:14px;padding:14px 18px;backdrop-filter:blur(20px);animation:float 6s ease-in-out infinite}
+.fc-a{right:5vw;top:28%;animation-delay:0s}
+.fc-b{right:12vw;bottom:22%;animation-delay:-3s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.fc-label{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:4px}
+.fc-val{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem}
+.fc-val.green{color:#22c55e}
+.fc-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);border-radius:6px;padding:4px 8px;font-size:.67rem;color:#22c55e;margin-top:6px}
+
+/* Hero logo placement */
+.hero-logo-img{position:absolute;right:5vw;top:50%;transform:translateY(-50%);width:240px;height:240px;object-fit:contain;opacity:.12;pointer-events:none;z-index:1}
+
+/* ─── TRUST SECTION ─── */
+.reviews-wrap{overflow:hidden;margin:0 -5vw;padding:0 5vw}
+.reviews-track{display:flex;gap:1.4rem;width:max-content;animation:slideR 32s linear infinite}
+.reviews-track:hover{animation-play-state:paused}
+@keyframes slideR{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.rv-card{width:320px;flex-shrink:0;background:var(--mid);border:1px solid var(--gb);border-radius:var(--r);padding:26px;transition:all .4s}
+.rv-card:hover{border-color:rgba(0,170,255,.25);transform:translateY(-4px);box-shadow:0 18px 52px rgba(0,87,255,.1)}
+.stars{color:var(--gold);font-size:.88rem;margin-bottom:.9rem;letter-spacing:2px}
+.rv-text{font-size:.86rem;color:var(--muted);line-height:1.72;margin-bottom:1.1rem;font-style:italic}
+.reviewer{display:flex;align-items:center;gap:10px}
+.rv-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--electric));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;flex-shrink:0}
+.rv-name{font-size:.82rem;font-weight:500}
+.rv-loc{font-size:.7rem;color:var(--muted)}
+.trust-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--gb);border:1px solid var(--gb);border-radius:var(--r);overflow:hidden;margin-top:2.5rem}
+.tb-item{background:var(--mid);padding:26px 20px;text-align:center}
+.tb-num{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;color:var(--white);letter-spacing:.04em;display:block}
+.tb-num em{color:var(--electric);font-style:normal}
+.tb-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+
+/* ─── SERVICES GRID ─── */
+.sv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.5px;background:var(--gb);border:1px solid var(--gb);border-radius:var(--r);overflow:hidden}
+.sv-card{background:var(--steel);padding:38px 30px;position:relative;overflow:hidden;transition:all .4s}
+.sv-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,87,255,.06) 0%,transparent 60%);opacity:0;transition:opacity .4s}
+.sv-card:hover::before{opacity:1}
+.sv-card:hover{transform:translateY(-2px)}
+.sv-icon{width:54px;height:54px;border-radius:12px;overflow:hidden;margin-bottom:1.4rem;border:1px solid rgba(0,87,255,.2);background:rgba(0,87,255,.08)}
+.sv-icon img{width:100%;height:100%;object-fit:cover}
+.sv-title{font-family:'Syne',sans-serif;font-size:1.08rem;font-weight:700;margin-bottom:.7rem}
+.sv-desc{font-size:.84rem;color:var(--muted);line-height:1.7;margin-bottom:1.3rem}
+.sv-link{font-size:.76rem;color:var(--electric);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;font-weight:500;display:inline-flex;align-items:center;gap:5px;cursor:pointer;border:none;background:none;font-family:'DM Sans',sans-serif;transition:gap .3s}
+.sv-card:hover .sv-link{gap:10px}
+
+/* ─── HOW IT WORKS ─── */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;position:relative}
+.steps::before{content:'';position:absolute;top:44px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,var(--blue),var(--electric),var(--blue),transparent);opacity:.3}
+.step{padding:28px 20px;text-align:center}
+.step-n{width:52px;height:52px;border-radius:50%;background:var(--mid);border:1px solid var(--gb);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--electric);margin:0 auto 1.3rem;transition:all .4s}
+.step:hover .step-n{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 0 26px rgba(0,87,255,.4)}
+.step-title{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:.5rem}
+.step-desc{font-size:.8rem;color:var(--muted);line-height:1.62}
+
+/* ─── WHY ─── */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+@media(max-width:768px){.why-grid{grid-template-columns:1fr}}
+.why-visual{position:relative;height:480px}
+.why-vbg{position:absolute;inset:0;background:linear-gradient(135deg,var(--mid),var(--steel));border-radius:22px;border:1px solid var(--gb);overflow:hidden}
+.why-vbg::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 50% 50%,rgba(0,87,255,.1) 0%,transparent 60%);animation:rb 10s linear infinite}
+@keyframes rb{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.why-img{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.why-img img{width:100%;height:100%;object-fit:cover;border-radius:22px;opacity:.55}
+.why-badge{position:absolute;top:28px;left:28px;background:rgba(0,87,255,.22);border:1px solid rgba(0,87,255,.3);border-radius:12px;padding:14px 18px;backdrop-filter:blur(10px)}
+.why-badge-n{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--white)}
+.why-badge-s{font-size:.7rem;color:var(--electric);text-transform:uppercase;letter-spacing:.1em}
+.why-feats{display:flex;flex-direction:column;gap:.9rem}
+.why-feat{display:flex;align-items:flex-start;gap:14px;background:var(--glass);border:1px solid var(--gb);border-radius:12px;padding:18px;transition:all .3s}
+.why-feat:hover{border-color:rgba(0,170,255,.2);background:rgba(0,87,255,.04);transform:translateX(4px)}
+.wfi{width:38px;height:38px;border-radius:9px;background:rgba(0,87,255,.14);border:1px solid rgba(0,87,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wfi img{width:22px;height:22px;object-fit:contain;filter:invert(60%) sepia(100%) saturate(500%) hue-rotate(190deg)}
+.wft{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:3px}
+.wfd{font-size:.8rem;color:var(--muted);line-height:1.62}
+
+/* ─── EARNINGS ─── */
+.earn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.4rem;margin-top:2.8rem}
+.earn-card{background:var(--glass);border:1px solid var(--gb);border-radius:var(--r);padding:30px 22px;text-align:center;transition:all .4s;position:relative;overflow:hidden}
+.earn-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--electric),transparent);opacity:0;transition:opacity .4s}
+.earn-card:hover{transform:translateY(-5px);border-color:rgba(0,170,255,.18)}
+.earn-card:hover::after{opacity:1}
+.earn-role{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--electric);margin-bottom:.9rem}
+.earn-sal{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--white);letter-spacing:.02em}
+.earn-period{font-size:.74rem;color:var(--muted);margin-top:3px}
+.earn-bar-wrap{margin-top:1.1rem;background:rgba(255,255,255,.05);border-radius:100px;height:4px;overflow:hidden}
+.earn-bar{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--blue),var(--electric));width:0;transition:width 1.6s ease}
+
+/* ─── LOCATIONS ─── */
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+@media(max-width:768px){.loc-grid{grid-template-columns:1fr}}
+.map-ph{background:var(--steel);border:1px solid var(--gb);border-radius:20px;height:400px;position:relative;overflow:hidden}
+.map-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(0,87,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,87,255,.07) 1px,transparent 1px);background-size:38px 38px}
+.map-pin{position:absolute;display:flex;flex-direction:column;align-items:center}
+.pin-d{width:13px;height:13px;background:var(--electric);border-radius:50%;border:2px solid rgba(0,170,255,.35);box-shadow:0 0 0 0 rgba(0,170,255,.4);animation:pp 2.5s infinite}
+@keyframes pp{0%{box-shadow:0 0 0 0 rgba(0,170,255,.4)}70%{box-shadow:0 0 0 13px rgba(0,170,255,0)}100%{box-shadow:0 0 0 0 rgba(0,170,255,0)}}
+.pin-hq .pin-d{background:var(--gold);border-color:rgba(245,166,35,.35);animation-name:ppg}
+@keyframes ppg{0%{box-shadow:0 0 0 0 rgba(245,166,35,.4)}70%{box-shadow:0 0 0 13px rgba(245,166,35,0)}100%{box-shadow:0 0 0 0 rgba(245,166,35,0)}}
+.pin-label{margin-top:5px;background:var(--mid);border:1px solid var(--gb);border-radius:5px;padding:3px 7px;font-size:.6rem;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.loc-list{display:flex;flex-direction:column;gap:.7rem}
+.loc-item{display:flex;align-items:center;gap:13px;padding:14px 18px;background:var(--glass);border:1px solid var(--gb);border-radius:11px;transition:all .3s}
+.loc-item:hover{border-color:rgba(0,170,255,.2);transform:translateX(4px)}
+.loc-dot{width:8px;height:8px;background:var(--electric);border-radius:50%;flex-shrink:0;box-shadow:0 0 8px var(--electric)}
+.loc-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem}
+.loc-sub{font-size:.7rem;color:var(--muted);margin-left:auto}
+
+/* ─── FAQ ─── */
+.faq-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+@media(max-width:768px){.faq-wrap{grid-template-columns:1fr;gap:2rem}}
+.faq-list{display:flex;flex-direction:column}
+.faq-item{border-bottom:1px solid var(--gb)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:18px 0;cursor:pointer;font-family:'Syne',sans-serif;font-weight:600;font-size:.92rem;transition:color .3s;gap:1rem}
+.faq-q:hover{color:var(--electric)}
+.faq-ico{width:22px;height:22px;border:1px solid var(--gb);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;transition:all .3s;color:var(--muted)}
+.faq-item.open .faq-ico{background:var(--blue);border-color:var(--blue);color:#fff;transform:rotate(45deg)}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;font-size:.84rem;color:var(--muted);line-height:1.72}
+.faq-item.open .faq-ans{max-height:200px;padding-bottom:18px}
+.cd-wrap{background:linear-gradient(135deg,rgba(0,87,255,.14),rgba(0,170,255,.05));border:1px solid rgba(0,87,255,.2);border-radius:16px;padding:30px;text-align:center}
+.cd-title{font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:var(--electric);margin-bottom:1.1rem}
+.cd-timer{display:flex;justify-content:center;gap:.9rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.cd-unit{display:flex;flex-direction:column;align-items:center}
+.cd-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;line-height:1;color:var(--white);background:var(--mid);border:1px solid var(--gb);border-radius:9px;width:68px;display:block;text-align:center;padding:7px 0}
+.cd-sep{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--blue);align-self:flex-start;padding-top:7px}
+.cd-ul{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:5px}
+.cd-note{font-size:.8rem;color:var(--muted);margin-bottom:1.4rem}
+
+/* ─── CTA SECTION ─── */
+.cta-sec{background:var(--ink);text-align:center;padding:110px 5vw;position:relative;overflow:hidden}
+.cta-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(0,87,255,.1) 0%,transparent 70%)}
+.cta-form{display:flex;gap:0;max-width:480px;margin:0 auto 2rem;background:var(--steel);border:1px solid var(--gb);border-radius:11px;overflow:hidden;transition:border-color .3s;position:relative;z-index:1}
+.cta-form:focus-within{border-color:rgba(0,170,255,.35)}
+.cta-form input{flex:1;background:transparent;border:none;outline:none;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.88rem;padding:15px 18px}
+.cta-form input::placeholder{color:var(--muted)}
+.cta-form button{background:var(--blue);border:none;color:#fff;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;padding:15px 22px;cursor:pointer;letter-spacing:.04em;transition:background .3s;white-space:nowrap}
+.cta-form button:hover{background:var(--electric)}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+
+/* ─────────────────────────────────────
+   ABOUT PAGE
+───────────────────────────────────── */
+.about-hero{padding:140px 5vw 80px;position:relative;overflow:hidden}
+.about-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 70% 40%,rgba(0,87,255,.13) 0%,transparent 70%),var(--ink)}
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+@media(max-width:768px){.about-split{grid-template-columns:1fr}}
+.about-img{border-radius:20px;overflow:hidden;border:1px solid var(--gb);position:relative}
+.about-img img{width:100%;height:420px;object-fit:cover;display:block}
+.about-img-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,87,255,.12) 0%,transparent 60%)}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--gb);border:1px solid var(--gb);border-radius:var(--r);overflow:hidden;margin-top:2rem}
+.as-item{background:var(--mid);padding:22px 18px;text-align:center}
+.as-n{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--electric)}
+.as-l{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.instructor-card{background:var(--steel);border:1px solid var(--gb);border-radius:16px;padding:32px;margin-top:2.5rem;display:flex;gap:20px;align-items:center}
+.inst-av{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--electric));display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#fff;flex-shrink:0}
+.inst-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:4px}
+.inst-title{font-size:.75rem;color:var(--electric);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem}
+.inst-bio{font-size:.83rem;color:var(--muted);line-height:1.68}
+
+/* ─────────────────────────────────────
+   DRIVING CLASSES PAGE
+───────────────────────────────────── */
+.dc-hero{padding:140px 5vw 60px;position:relative;overflow:hidden}
+.dc-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 30% 60%,rgba(0,87,255,.14) 0%,transparent 70%),var(--ink)}
+.dc-hero-img{width:100%;max-height:460px;object-fit:cover;border-radius:20px;border:1px solid var(--gb);margin-top:3rem;display:block}
+.classes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem;margin-top:1rem}
+.class-card{background:var(--steel);border:1px solid var(--gb);border-radius:16px;padding:34px 28px;transition:all .4s;position:relative;overflow:hidden}
+.class-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--electric));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.class-card:hover{transform:translateY(-4px);border-color:rgba(0,170,255,.2);box-shadow:0 16px 48px rgba(0,87,255,.1)}
+.class-card:hover::before{transform:scaleX(1)}
+.class-badge{display:inline-block;background:rgba(0,87,255,.15);border:1px solid rgba(0,87,255,.25);border-radius:6px;padding:5px 10px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--electric);margin-bottom:1.2rem}
+.class-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;margin-bottom:.7rem}
+.class-desc{font-size:.85rem;color:var(--muted);line-height:1.72;margin-bottom:1.4rem}
+.class-features{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.class-features li{display:flex;align-items:center;gap:9px;font-size:.82rem;color:var(--muted)}
+.class-features li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--electric);flex-shrink:0}
+.pricing-note{background:var(--steel);border:1px solid var(--gb);border-radius:16px;padding:36px;text-align:center;margin-top:3rem}
+.pn-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;margin-bottom:.8rem}
+.pn-text{font-size:.9rem;color:var(--muted);line-height:1.7;max-width:500px;margin:0 auto 1.5rem}
+
+/* ─────────────────────────────────────
+   GALLERY PAGE
+───────────────────────────────────── */
+.gallery-hero{padding:140px 5vw 60px;text-align:center}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:1rem}
+.gallery-item{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--gb);cursor:pointer;aspect-ratio:4/3}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .5s;filter:brightness(.88)}
+.gallery-item:hover img{transform:scale(1.06);filter:brightness(1)}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,87,255,.45) 0%,transparent 60%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:16px}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.go-label{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;color:#fff;letter-spacing:.05em}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(6,9,15,.96);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lb-img{max-width:90vw;max-height:88vh;object-fit:contain;border-radius:12px;border:1px solid var(--gb)}
+.lb-close{position:absolute;top:20px;right:24px;background:none;border:none;color:var(--white);font-size:2rem;cursor:pointer;transition:color .2s;font-family:'DM Sans',sans-serif}
+.lb-close:hover{color:var(--electric)}
+.lb-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,87,255,.25);border:1px solid rgba(0,87,255,.3);border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--white);font-size:1.2rem;transition:all .3s;font-family:'DM Sans',sans-serif}
+.lb-arrow:hover{background:var(--blue)}
+.lb-prev{left:20px}.lb-next{right:20px}
+
+/* ─────────────────────────────────────
+   LOCATION PAGE
+───────────────────────────────────── */
+.location-hero{padding:140px 5vw 60px}
+.location-split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start}
+@media(max-width:768px){.location-split{grid-template-columns:1fr}}
+.loc-info{display:flex;flex-direction:column;gap:1.2rem;margin-top:1rem}
+.loc-info-item{background:var(--steel);border:1px solid var(--gb);border-radius:13px;padding:22px;display:flex;gap:16px;align-items:flex-start;transition:all .3s}
+.loc-info-item:hover{border-color:rgba(0,170,255,.2);transform:translateX(4px)}
+.lii-icon{width:42px;height:42px;border-radius:10px;background:rgba(0,87,255,.14);border:1px solid rgba(0,87,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lii-icon svg{width:20px;height:20px;fill:var(--electric)}
+.lii-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:4px}
+.lii-text{font-size:.82rem;color:var(--muted);line-height:1.65}
+.lii-text a{color:var(--electric);text-decoration:none;transition:opacity .2s}
+.lii-text a:hover{opacity:.75}
+.map-embed{border-radius:20px;overflow:hidden;border:1px solid var(--gb);height:420px;position:relative}
+.map-embed iframe{width:100%;height:100%;border:none;filter:saturate(.7) brightness(.8) hue-rotate(200deg)}
+.service-cities{background:var(--steel);border:1px solid var(--gb);border-radius:16px;padding:32px;margin-top:2rem}
+.cities-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.6rem;margin-top:1rem}
+.city-tag{background:var(--glass);border:1px solid var(--gb);border-radius:8px;padding:9px 14px;text-align:center;font-size:.78rem;font-family:'Syne',sans-serif;font-weight:600;transition:all .3s;cursor:default}
+.city-tag:hover{border-color:rgba(0,170,255,.25);color:var(--electric);background:rgba(0,87,255,.06)}
+
+/* ─────────────────────────────────────
+   CONTACT PAGE
+───────────────────────────────────── */
+.contact-hero{padding:140px 5vw 60px}
+.contact-split{display:grid;grid-template-columns:1fr 1.1fr;gap:5vw;align-items:start}
+@media(max-width:768px){.contact-split{grid-template-columns:1fr}}
+.contact-info{display:flex;flex-direction:column;gap:1.1rem}
+.ci-card{background:var(--steel);border:1px solid var(--gb);border-radius:13px;padding:22px;display:flex;gap:15px;align-items:flex-start;transition:all .3s}
+.ci-card:hover{border-color:rgba(0,170,255,.2);transform:translateX(4px)}
+.ci-icon{width:40px;height:40px;border-radius:9px;background:rgba(0,87,255,.14);border:1px solid rgba(0,87,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-icon svg{width:18px;height:18px;fill:var(--electric)}
+.ci-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.86rem;margin-bottom:4px}
+.ci-text{font-size:.82rem;color:var(--muted);line-height:1.65}
+.ci-text a{color:var(--electric);text-decoration:none}
+.contact-form{background:var(--steel);border:1px solid var(--gb);border-radius:20px;padding:36px}
+.form-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:1.6rem}
+.form-group{margin-bottom:1.1rem}
+.form-group label{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;font-weight:500}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--mid);border:1px solid var(--gb);border-radius:9px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.88rem;padding:13px 16px;outline:none;transition:border-color .3s;resize:none}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:rgba(0,170,255,.35)}
+.form-group textarea{height:100px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:500px){.form-row{grid-template-columns:1fr}}
+
+/* ─── FOOTER ─── */
+footer{background:var(--steel);border-top:1px solid var(--gb);padding:60px 5vw 28px}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;padding-bottom:3rem;border-bottom:1px solid var(--gb)}
+@media(max-width:768px){.ft-top{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.ft-top{grid-template-columns:1fr}}
+.ft-brand-logo{width:70px;height:70px;object-fit:contain;margin-bottom:1rem;border-radius:50%}
+.ft-brand-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;margin-bottom:.8rem}
+.ft-brand-name span{color:var(--electric)}
+.ft-tagline{font-size:.82rem;color:var(--muted);line-height:1.65;max-width:240px;margin-bottom:1.3rem}
+.ft-col-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;color:var(--white);margin-bottom:1.1rem}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.ft-links a,.ft-links span{color:var(--muted);text-decoration:none;font-size:.82rem;transition:color .2s;cursor:pointer;display:block}
+.ft-links a:hover{color:var(--electric)}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.ft-copy{font-size:.74rem;color:var(--muted)}
+.ft-copy span{color:var(--electric)}
+
+/* ─── RESPONSIVE TWEAKS ─── */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .ham{display:flex}
+  .fc{display:none}
+  .hero-logo-img{display:none}
+  .steps::before{display:none}
+}
+@media(max-width:600px){
+  .sec{padding:70px 5vw}
+  .sticky-call{bottom:14px;right:14px}
+  .call-btn{padding:11px 16px;font-size:.78rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- Sticky Call -->
+<div class="sticky-call">
+  <a href="tel:12094060591" class="call-btn">
+    <svg class="call-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.1 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.36 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.45-.45a2 2 0 012.11-.45c.907.34 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+    Call Now
+  </a>
+</div>
+
+<!-- Mobile Menu -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" id="mobClose">&#10005;</button>
+  <a onclick="nav('home')">Home</a>
+  <a onclick="nav('about')">About</a>
+  <a onclick="nav('classes')">Classes</a>
+  <a onclick="nav('gallery')">Gallery</a>
+  <a onclick="nav('location')">Location</a>
+  <a onclick="nav('contact')">Contact</a>
+</div>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="nav('home')">
+    <svg width="52" height="52" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" style="border-radius:50%;flex-shrink:0"><circle cx="60" cy="60" r="59" fill="#0d0d0d"/><circle cx="60" cy="60" r="55" fill="white"/><circle cx="60" cy="60" r="51" fill="#1b53c0"/><rect x="53" y="29" width="25" height="21" rx="3" fill="#c41e0e"/><rect x="56" y="32" width="13" height="10" rx="2" fill="#a8d4f5" opacity="0.9"/><rect x="57" y="24" width="17" height="7" rx="2" fill="#c41e0e"/><rect x="30" y="38" width="25" height="12" rx="2" fill="#c41e0e"/><rect x="75" y="42" width="6" height="8" rx="1" fill="#c41e0e"/><rect x="77" y="26" width="3" height="14" rx="1" fill="#aaa"/><circle cx="39" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="39" cy="52" r="2.5" fill="#666"/><circle cx="55" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="55" cy="52" r="2.5" fill="#666"/><circle cx="70" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="70" cy="52" r="2.5" fill="#666"/><text x="60" y="73" font-family="Arial Black,sans-serif" font-size="11" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1.5">CA CDL</text><text x="60" y="85" font-family="Arial,sans-serif" font-size="10" fill="#f5a623" text-anchor="middle">&#9733; &#9733; &#9733;</text><path id="taL52x52" d="M 16,57 A 44,44 0 0,1 104,57" fill="none"/><text font-family="Arial,sans-serif" font-size="6.2" fill="white" letter-spacing="1.3"><textPath href="#taL52x52" startOffset="9%">WWW.CACDLSERVICES.COM</textPath></text><path id="baL52x52" d="M 17,63 A 44,44 0 0,0 103,63" fill="none"/><text font-family="Arial,sans-serif" font-size="6.2" fill="white" letter-spacing="1"><textPath href="#baL52x52" startOffset="20%">(209) 406-0591</textPath></text></svg>
+    <div>
+      <div class="nav-brand">CA CDL <span>Services</span></div>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="nav('home')" data-page="home">Home</a></li>
+    <li><a onclick="nav('about')" data-page="about">About</a></li>
+    <li><a onclick="nav('classes')" data-page="classes">Driving Classes</a></li>
+    <li><a onclick="nav('gallery')" data-page="gallery">Gallery</a></li>
+    <li><a onclick="nav('location')" data-page="location">Location</a></li>
+    <li><a onclick="nav('contact')" data-page="contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <button class="ham" id="ham">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLB()">&#10005;</button>
+  <button class="lb-arrow lb-prev" onclick="lbNav(-1)">&#8249;</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-arrow lb-next" onclick="lbNav(1)">&#8250;</button>
+</div>
+
+<!-- ═══════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="orb" style="width:500px;height:500px;background:var(--blue);top:-15%;left:-10%;opacity:.13;animation-delay:0s"></div>
+    <div class="orb" style="width:280px;height:280px;background:var(--electric);bottom:15%;right:8%;opacity:.07;animation-delay:-4s"></div>
+
+    <!-- Animated Truck -->
+    <div class="truck-lane">
+      <div class="road-line"></div>
+      <div class="road-dashes"></div>
+      <div class="truck-wrap">
+        <svg class="truck-svg" viewBox="0 0 520 100" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <defs>
+            <linearGradient id="trlGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(245,248,255,0.97)"/>
+              <stop offset="55%" stop-color="rgba(220,232,248,0.92)"/>
+              <stop offset="100%" stop-color="rgba(180,200,225,0.82)"/>
+            </linearGradient>
+            <linearGradient id="cabGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(252,196,40,0.97)"/>
+              <stop offset="55%" stop-color="rgba(228,168,18,0.95)"/>
+              <stop offset="100%" stop-color="rgba(180,128,0,0.88)"/>
+            </linearGradient>
+            <linearGradient id="winGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(30,55,100,0.92)"/>
+              <stop offset="100%" stop-color="rgba(10,25,60,0.78)"/>
+            </linearGradient>
+            <radialGradient id="whlGrad" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="rgba(210,218,228,0.95)"/>
+              <stop offset="100%" stop-color="rgba(70,80,95,0.9)"/>
+            </radialGradient>
+            <linearGradient id="chromeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(220,230,240,0.95)"/>
+              <stop offset="50%" stop-color="rgba(170,185,200,0.85)"/>
+              <stop offset="100%" stop-color="rgba(130,145,160,0.8)"/>
+            </linearGradient>
+            <filter id="smokeFuzz">
+              <feGaussianBlur stdDeviation="2"/>
+            </filter>
+            <clipPath id="trailerClip">
+              <rect x="2" y="11" width="306" height="68" rx="4"/>
+            </clipPath>
+          </defs>
+
+          <!-- ══ TRAILER ══ -->
+          <!-- Main trailer body -->
+          <rect x="2" y="11" width="308" height="68" rx="5" fill="url(#trlGrad)"/>
+          <!-- Top gloss strip -->
+          <rect x="2" y="11" width="308" height="10" rx="5" fill="rgba(255,255,255,0.35)"/>
+          <!-- Bottom shadow strip -->
+          <rect x="2" y="71" width="308" height="8" rx="3" fill="rgba(0,0,0,0.1)"/>
+          <!-- Vertical rib lines on trailer -->
+          <line x1="80"  y1="11" x2="80"  y2="79" stroke="rgba(160,180,210,0.2)" stroke-width="1.2"/>
+          <line x1="158" y1="11" x2="158" y2="79" stroke="rgba(160,180,210,0.2)" stroke-width="1.2"/>
+          <line x1="236" y1="11" x2="236" y2="79" stroke="rgba(160,180,210,0.2)" stroke-width="1.2"/>
+          <!-- Horizontal rail top -->
+          <rect x="2" y="20" width="308" height="3" fill="rgba(140,160,190,0.18)"/>
+          <!-- Horizontal rail bottom -->
+          <rect x="2" y="68" width="308" height="3" fill="rgba(140,160,190,0.18)"/>
+
+          <!-- CLASS A text banner on trailer -->
+          <rect x="18" y="32" width="272" height="28" rx="3" fill="rgba(0,50,180,0.13)"/>
+          <rect x="18" y="32" width="272" height="28" rx="3" stroke="rgba(0,90,255,0.18)" stroke-width="1"/>
+          <text x="154" y="52" font-family="Bebas Neue,sans-serif" font-size="19" fill="rgba(0,80,220,0.72)" letter-spacing="5" text-anchor="middle">CLASS A  CDL  TRAINING</text>
+
+          <!-- Tail lights (rear of trailer = left side since truck drives right) -->
+          <rect x="2" y="15" width="5" height="14" rx="2" fill="rgba(210,40,20,0.65)"/>
+          <rect x="2" y="57" width="5" height="14" rx="2" fill="rgba(210,40,20,0.65)"/>
+
+          <!-- Trailer-cab coupling plate -->
+          <rect x="305" y="68" width="24" height="10" rx="2" fill="rgba(90,100,115,0.6)"/>
+
+          <!-- ══ CAB ══ -->
+          <!-- Main cab body -->
+          <rect x="316" y="7" width="158" height="74" rx="7" fill="url(#cabGrad)"/>
+          <!-- Sleeper bump on top of cab -->
+          <rect x="336" y="2" width="95" height="22" rx="6" fill="url(#cabGrad)"/>
+          <!-- Left shadow edge of cab -->
+          <rect x="316" y="7" width="16" height="74" rx="7" fill="rgba(0,0,0,0.13)"/>
+          <!-- Top gloss strip on cab -->
+          <rect x="316" y="7" width="158" height="9" rx="7" fill="rgba(255,255,255,0.22)"/>
+
+          <!-- Windshield -->
+          <rect x="336" y="13" width="82" height="46" rx="5" fill="url(#winGrad)"/>
+          <!-- Windshield glare reflection -->
+          <polygon points="338,15 365,15 355,35" fill="rgba(255,255,255,0.07)"/>
+
+          <!-- ── DOOR PANEL (right side of cab, visible) ── -->
+          <rect x="420" y="14" width="48" height="58" rx="4" fill="rgba(0,0,0,0.08)"/>
+          <!-- Door seam line -->
+          <line x1="420" y1="14" x2="420" y2="72" stroke="rgba(0,0,0,0.2)" stroke-width="1.5"/>
+
+          <!-- CA CDL LOGO on door — circular badge -->
+          <!-- Outer black ring -->
+          <circle cx="444" cy="43" r="18" fill="rgba(5,10,20,0.75)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          <!-- Blue inner circle (matches logo style) -->
+          <circle cx="444" cy="43" r="14" fill="rgba(30,90,200,0.82)"/>
+          <!-- Logo text CA CDL -->
+          <text x="444" y="40" font-family="Bebas Neue,sans-serif" font-size="7" fill="white" text-anchor="middle" letter-spacing="1">CA</text>
+          <text x="444" y="49" font-family="Bebas Neue,sans-serif" font-size="8.5" fill="white" text-anchor="middle" letter-spacing="1.5">CDL</text>
+          <!-- Three stars at bottom of badge -->
+          <text x="444" y="57" font-family="Arial,sans-serif" font-size="5" fill="rgba(245,166,35,0.9)" text-anchor="middle">&#9733; &#9733; &#9733;</text>
+          <!-- White outer dashed ring hint -->
+          <circle cx="444" cy="43" r="16.5" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="0.8" stroke-dasharray="3,2"/>
+
+          <!-- Chrome front grill -->
+          <rect x="460" y="38" width="14" height="28" rx="3" fill="url(#chromeGrad)"/>
+          <line x1="460" y1="43" x2="474" y2="43" stroke="rgba(0,0,0,0.15)" stroke-width="1"/>
+          <line x1="460" y1="49" x2="474" y2="49" stroke="rgba(0,0,0,0.15)" stroke-width="1"/>
+          <line x1="460" y1="55" x2="474" y2="55" stroke="rgba(0,0,0,0.15)" stroke-width="1"/>
+          <line x1="460" y1="61" x2="474" y2="61" stroke="rgba(0,0,0,0.15)" stroke-width="1"/>
+
+          <!-- Headlights -->
+          <rect x="462" y="24" width="12" height="8" rx="2" fill="rgba(240,240,200,0.9)"/>
+          <rect x="462" y="24" width="12" height="8" rx="2" fill="rgba(255,255,150,0.3)"/>
+
+          <!-- Front bumper -->
+          <rect x="458" y="72" width="22" height="7" rx="2" fill="url(#chromeGrad)"/>
+
+          <!-- Exhaust pipes -->
+          <rect x="450" y="-6" width="5" height="26" rx="2" fill="rgba(160,170,180,0.6)"/>
+          <rect x="458" y="-4" width="4" height="24" rx="2" fill="rgba(160,170,180,0.5)"/>
+          <!-- Smoke puffs (animated via filter) -->
+          <ellipse cx="452" cy="-10" rx="7" ry="5" fill="rgba(255,255,255,0.12)" filter="url(#smokeFuzz)"/>
+          <ellipse cx="455" cy="-18" rx="9" ry="6" fill="rgba(255,255,255,0.07)" filter="url(#smokeFuzz)"/>
+          <ellipse cx="458" cy="-26" rx="11" ry="7" fill="rgba(255,255,255,0.04)" filter="url(#smokeFuzz)"/>
+
+          <!-- Headlight beam -->
+          <polygon points="474,28 520,10 520,46" fill="rgba(255,230,100,0.09)"/>
+
+          <!-- ══ WHEELS ══ -->
+          <!-- Trailer wheels -->
+          <circle cx="70"  cy="84" r="15" fill="url(#whlGrad)" stroke="rgba(80,90,105,0.6)" stroke-width="1.5"/>
+          <circle cx="70"  cy="84" r="7"  fill="rgba(50,60,75,0.9)"/>
+          <circle cx="70"  cy="84" r="3"  fill="rgba(180,190,200,0.7)"/>
+
+          <circle cx="126" cy="84" r="15" fill="url(#whlGrad)" stroke="rgba(80,90,105,0.6)" stroke-width="1.5"/>
+          <circle cx="126" cy="84" r="7"  fill="rgba(50,60,75,0.9)"/>
+          <circle cx="126" cy="84" r="3"  fill="rgba(180,190,200,0.7)"/>
+
+          <!-- Drive axle dual wheels -->
+          <circle cx="382" cy="84" r="15" fill="url(#whlGrad)" stroke="rgba(80,90,105,0.6)" stroke-width="1.5"/>
+          <circle cx="382" cy="84" r="7"  fill="rgba(50,60,75,0.9)"/>
+          <circle cx="382" cy="84" r="3"  fill="rgba(180,190,200,0.7)"/>
+
+          <circle cx="410" cy="84" r="15" fill="url(#whlGrad)" stroke="rgba(80,90,105,0.6)" stroke-width="1.5"/>
+          <circle cx="410" cy="84" r="7"  fill="rgba(50,60,75,0.9)"/>
+          <circle cx="410" cy="84" r="3"  fill="rgba(180,190,200,0.7)"/>
+
+          <!-- Steer axle (front) -->
+          <circle cx="468" cy="84" r="14" fill="url(#whlGrad)" stroke="rgba(80,90,105,0.6)" stroke-width="1.5"/>
+          <circle cx="468" cy="84" r="6"  fill="rgba(50,60,75,0.9)"/>
+          <circle cx="468" cy="84" r="2.5" fill="rgba(180,190,200,0.7)"/>
+
+          <!-- Axle bars -->
+          <line x1="70"  y1="79" x2="126" y2="79" stroke="rgba(80,90,110,0.4)" stroke-width="2"/>
+          <line x1="382" y1="79" x2="410" y2="79" stroke="rgba(80,90,110,0.4)" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Big logo faded bg -->
+    <svg width="240" height="240" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="hero-logo-img"><circle cx="60" cy="60" r="59" fill="#0d0d0d"/><circle cx="60" cy="60" r="55" fill="white"/><circle cx="60" cy="60" r="51" fill="#1b53c0"/><rect x="53" y="29" width="25" height="21" rx="3" fill="#c41e0e"/><rect x="56" y="32" width="13" height="10" rx="2" fill="#a8d4f5" opacity="0.9"/><rect x="57" y="24" width="17" height="7" rx="2" fill="#c41e0e"/><rect x="30" y="38" width="25" height="12" rx="2" fill="#c41e0e"/><rect x="75" y="42" width="6" height="8" rx="1" fill="#c41e0e"/><rect x="77" y="26" width="3" height="14" rx="1" fill="#aaa"/><circle cx="39" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="39" cy="52" r="2.5" fill="#666"/><circle cx="55" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="55" cy="52" r="2.5" fill="#666"/><circle cx="70" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="70" cy="52" r="2.5" fill="#666"/><text x="60" y="73" font-family="Arial Black,sans-serif" font-size="11" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1.5">CA CDL</text><text x="60" y="85" font-family="Arial,sans-serif" font-size="10" fill="#f5a623" text-anchor="middle">&#9733; &#9733; &#9733;</text><path id="taL240x240" d="M 16,57 A 44,44 0 0,1 104,57" fill="none"/><text font-family="Arial,sans-serif" font-size="6.2" fill="white" letter-spacing="1.3"><textPath href="#taL240x240" startOffset="9%">WWW.CACDLSERVICES.COM</textPath></text><path id="baL240x240" d="M 17,63 A 44,44 0 0,0 103,63" fill="none"/><text font-family="Arial,sans-serif" font-size="6.2" fill="white" letter-spacing="1"><textPath href="#baL240x240" startOffset="20%">(209) 406-0591</textPath></text></svg>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span class="epulse"></span>California's #1 CDL Training School</div>
+      <h1>Get Your CDL<br>License<br><em>Fast. Earn More.</em></h1>
+      <p class="hero-sub">Class A &amp; B CDL training in as little as 2 weeks. One-on-one instruction, flexible schedules, and a proven 100% success rate. Your new career starts here.</p>
+      <div class="hero-actions">
+        <button class="btn-p" onclick="nav('contact')">Start Your CDL Journey</button>
+        <a href="tel:12094060591" class="btn-s">Call (209) 406-0591</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-n"><span class="counter" data-t="1000">0</span><span>+</span></div>
+          <div class="stat-l">Students Licensed</div>
+        </div>
+        <div>
+          <div class="stat-n"><span style="color:var(--electric)">100</span>%</div>
+          <div class="stat-l">Pass Rate</div>
+        </div>
+        <div>
+          <div class="stat-n"><span class="counter" data-t="2">0</span> Wks</div>
+          <div class="stat-l">To Get Licensed</div>
+        </div>
+        <div>
+          <div class="stat-n"><span class="counter" data-t="10">0</span>+</div>
+          <div class="stat-l">Years Experience</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Float cards -->
+    <div class="fc fc-a">
+      <div class="fc-label">Next Batch Starts</div>
+      <div class="fc-val green">Monday Soon</div>
+      <div class="fc-badge">Limited Slots</div>
+    </div>
+    <div class="fc fc-b">
+      <div class="fc-label">Driver Average Salary</div>
+      <div class="fc-val">$75,000 / yr</div>
+      <div style="font-size:.67rem;color:var(--muted);margin-top:4px">After getting licensed</div>
+    </div>
+  </div>
+
+  <!-- Marquee -->
+  <div class="mq-wrap">
+    <div class="mq-track">
+      <div class="mq-item"><strong>Class A CDL</strong> Training</div><div class="mq-dot"></div>
+      <div class="mq-item"><strong>Class B CDL</strong> Training</div><div class="mq-dot"></div>
+      <div class="mq-item">Truck <strong>Rental</strong> for Testing</div><div class="mq-dot"></div>
+      <div class="mq-item"><strong>Job Placement</strong> Assistance</div><div class="mq-dot"></div>
+      <div class="mq-item">Stockton <strong>&bull;</strong> Sacramento</div><div class="mq-dot"></div>
+      <div class="mq-item">Modesto <strong>&bull;</strong> Lodi</div><div class="mq-dot"></div>
+      <div class="mq-item"><strong>100%</strong> Pass Rate</div><div class="mq-dot"></div>
+      <div class="mq-item">Flexible <strong>Schedules</strong></div><div class="mq-dot"></div>
+      <div class="mq-item"><strong>Class A CDL</strong> Training</div><div class="mq-dot"></div>
+      <div class="mq-item"><strong>Class B CDL</strong> Training</div><div class="mq-dot"></div>
+      <div class="mq-item">Truck <strong>Rental</strong> for Testing</div><div class="mq-dot"></div>
+      <div class="mq-item"><strong>Job Placement</strong> Assistance</div><div class="mq-dot"></div>
+      <div class="mq-item">Stockton <strong>&bull;</strong> Sacramento</div><div class="mq-dot"></div>
+      <div class="mq-item">Modesto <strong>&bull;</strong> Lodi</div><div class="mq-dot"></div>
+      <div class="mq-item"><strong>100%</strong> Pass Rate</div><div class="mq-dot"></div>
+      <div class="mq-item">Flexible <strong>Schedules</strong></div>
+    </div>
+  </div>
+
+  <!-- Trust / Reviews -->
+  <section class="sec" style="background:var(--steel)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:2.5rem">
+      <div>
+        <div class="sec-tag rv">Student Results</div>
+        <h2 class="rv d1">Trusted By<br>1,000+ Students</h2>
+      </div>
+      <p class="sec-lead rv d2" style="margin:0">Real reviews from graduates now earning great income as licensed commercial drivers across California.</p>
+    </div>
+    <div class="reviews-wrap rv">
+      <div class="reviews-track">
+        <div class="rv-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="rv-text">"Pablo not only helped me get my license but gave me the confidence to land a great job. I've referred many friends — he helped them all."</p><div class="reviewer"><div class="rv-av">CR</div><div><div class="rv-name">Chris R.</div><div class="rv-loc">Stockton, CA</div></div></div></div>
+        <div class="rv-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="rv-text">"Very friendly, very motivating staff, good rate, and they take their time. After 2 weeks I was fully trained and got my Class A. Loved my time here."</p><div class="reviewer"><div class="rv-av">MK</div><div><div class="rv-name">Mohsin Masood Khan</div><div class="rv-loc">Lodi, CA</div></div></div></div>
+        <div class="rv-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="rv-text">"Pablo's teaching style is relaxed, he has lots of patience and my money was well spent. Got my Class A on the very first try."</p><div class="reviewer"><div class="rv-av">OM</div><div><div class="rv-name">Ogffog M.</div><div class="rv-loc">Modesto, CA</div></div></div></div>
+        <div class="rv-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="rv-text">"Best decision I ever made. Within 3 weeks of finishing I had my first trucking job. The instructors genuinely care about your success."</p><div class="reviewer"><div class="rv-av">JL</div><div><div class="rv-name">James L.</div><div class="rv-loc">Sacramento, CA</div></div></div></div>
+        <div class="rv-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="rv-text">"I was nervous about big rigs but the one-on-one training made all the difference. Passed first attempt. Now making over $80k per year."</p><div class="reviewer"><div class="rv-av">RA</div><div><div class="rv-name">Rosa A.</div><div class="rv-loc">Elk Grove, CA</div></div></div></div>
+        <!-- duplicates -->
+        <div class="rv-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="rv-text">"Pablo not only helped me get my license but gave me the confidence to land a great job. I've referred many friends — he helped them all."</p><div class="reviewer"><div class="rv-av">CR</div><div><div class="rv-name">Chris R.</div><div class="rv-loc">Stockton, CA</div></div></div></div>
+        <div class="rv-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="rv-text">"Very friendly, very motivating staff, good rate, and they take their time. After 2 weeks I was fully trained and got my Class A."</p><div class="reviewer"><div class="rv-av">MK</div><div><div class="rv-name">Mohsin Masood Khan</div><div class="rv-loc">Lodi, CA</div></div></div></div>
+        <div class="rv-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="rv-text">"Best decision I ever made. Within 3 weeks of finishing I had my first trucking job. The instructors genuinely care about your success."</p><div class="reviewer"><div class="rv-av">JL</div><div><div class="rv-name">James L.</div><div class="rv-loc">Sacramento, CA</div></div></div></div>
+      </div>
+    </div>
+    <div class="trust-bar rv">
+      <div class="tb-item"><span class="tb-num"><em>100</em>%</span><span class="tb-label">Pass Rate</span></div>
+      <div class="tb-item"><span class="tb-num"><em>1,000</em>+</span><span class="tb-label">Students Licensed</span></div>
+      <div class="tb-item"><span class="tb-num"><em>10</em>+</span><span class="tb-label">Years Experience</span></div>
+      <div class="tb-item"><span class="tb-num"><em>2</em> Wks</span><span class="tb-label">To Get Licensed</span></div>
+      <div class="tb-item"><span class="tb-num"><em>5</em>&#9733;</span><span class="tb-label">Average Rating</span></div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="sec" style="background:var(--ink)">
+    <div class="sec-tag rv">What We Offer</div>
+    <h2 class="rv d1">Everything You Need<br>To Get Licensed</h2>
+    <p class="sec-lead rv d2">Comprehensive CDL training designed for working adults. From first lesson to passing your road test — we've got you covered.</p>
+    <div class="sv-grid">
+      <div class="sv-card rv">
+        <div class="sv-icon"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/class-a.jpg" alt="Class A CDL"></div>
+        <div class="sv-title">Class A CDL Training</div>
+        <p class="sv-desc">Full Class A behind-the-wheel training for semi-trucks, tractor-trailers, and combination vehicles. One-on-one coaching with a 100% pass rate.</p>
+        <button class="sv-link" onclick="nav('classes')">Enroll Now &rarr;</button>
+      </div>
+      <div class="sv-card rv d1">
+        <div class="sv-icon"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/truck-2.jpg" alt="Class B CDL"></div>
+        <div class="sv-title">Class B CDL Training</div>
+        <p class="sv-desc">Get your Class B license for straight trucks, delivery vehicles, and buses. Perfect for local drivers wanting stable routes with great pay.</p>
+        <button class="sv-link" onclick="nav('classes')">Enroll Now &rarr;</button>
+      </div>
+      <div class="sv-card rv d2">
+        <div class="sv-icon"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/driving-classes.jpg" alt="Truck Rental"></div>
+        <div class="sv-title">Truck Rental for CDL Test</div>
+        <p class="sv-desc">Already know how to drive? Rent our DOT-compliant trucks for your CDL road test. Fully legal, clean vehicles available for your testing day.</p>
+        <button class="sv-link" onclick="nav('contact')">Book a Truck &rarr;</button>
+      </div>
+      <div class="sv-card rv d3">
+        <div class="sv-icon" style="background:rgba(0,87,255,.1);display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="rgba(0,170,255,.7)" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="sv-title">Job Placement Assistance</div>
+        <p class="sv-desc">We don't just get you licensed — we help you get hired. Access our network of trucking companies actively recruiting new CDL holders.</p>
+        <button class="sv-link" onclick="nav('contact')">Learn More &rarr;</button>
+      </div>
+      <div class="sv-card rv">
+        <div class="sv-icon" style="background:rgba(0,87,255,.1);display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="rgba(0,170,255,.7)" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="sv-title">Flexible Scheduling</div>
+        <p class="sv-desc">Weekday and weekend sessions available. Train around your current job without losing income. Open 7 days a week for your convenience.</p>
+        <button class="sv-link" onclick="nav('contact')">See Schedule &rarr;</button>
+      </div>
+      <div class="sv-card rv d1">
+        <div class="sv-icon" style="background:rgba(0,87,255,.1);display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="rgba(0,170,255,.7)" stroke-width="1.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div class="sv-title">1-on-1 Instructor Coaching</div>
+        <p class="sv-desc">No crowded classrooms. Your personal instructor focuses 100% on your skills until you're fully test-ready and confident behind the wheel.</p>
+        <button class="sv-link" onclick="nav('contact')">Get Started &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="sec" style="background:var(--steel)">
+    <div style="text-align:center;max-width:560px;margin:0 auto 3.5rem">
+      <div class="sec-tag rv" style="justify-content:center">Simple Process</div>
+      <h2 class="rv d1">Get Licensed in<br>5 Simple Steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="step-n">01</div><div class="step-title">Contact Us</div><p class="step-desc">Call, text, or fill the form. We answer all questions and match you to the right program.</p></div>
+      <div class="step rv d1"><div class="step-n">02</div><div class="step-title">Choose Program</div><p class="step-desc">Pick Class A, Class B, or truck rental. Select a schedule that fits your life.</p></div>
+      <div class="step rv d2"><div class="step-n">03</div><div class="step-title">Train 1-on-1</div><p class="step-desc">Work directly with your personal instructor. Learn at your pace, build confidence fast.</p></div>
+      <div class="step rv d3"><div class="step-n">04</div><div class="step-title">Pass Your Test</div><p class="step-desc">We prep you fully for the CA DMV road test. Our students pass on the first attempt — always.</p></div>
+      <div class="step rv d4"><div class="step-n">05</div><div class="step-title">Start Earning</div><p class="step-desc">Licensed and job-ready. Tap into our employer network and start your new career immediately.</p></div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="sec" style="background:var(--ink)">
+    <div class="why-grid">
+      <div class="why-visual rv">
+        <div class="why-vbg">
+          <div class="why-img"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/trucking-school-5-1.png" alt="CA CDL Training"></div>
+        </div>
+        <div class="why-badge"><div class="why-badge-n">100%</div><div class="why-badge-s">Pass Rate</div></div>
+      </div>
+      <div>
+        <div class="sec-tag rv">Why CA CDL Services</div>
+        <h2 class="rv d1">California's Most<br>Trusted CDL School</h2>
+        <p class="sec-lead rv d2">We've built our reputation one student at a time. Here's what sets us apart from every other CDL school in the state.</p>
+        <div class="why-feats">
+          <div class="why-feat rv">
+            <div class="wfi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z" fill="rgba(0,170,255,.3)" stroke="rgba(0,170,255,.8)"/></svg></div>
+            <div><div class="wft">100% First-Attempt Pass Rate</div><p class="wfd">Every single student has passed their CDL road test. Not most — all of them. That's our system.</p></div>
+          </div>
+          <div class="why-feat rv d1">
+            <div class="wfi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="rgba(0,170,255,.8)" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <div><div class="wft">Experienced, Patient Instructors</div><p class="wfd">Decades of real-world trucking experience. Pablo teaches with patience and genuine care for your success.</p></div>
+          </div>
+          <div class="why-feat rv d2">
+            <div class="wfi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="rgba(0,170,255,.8)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><div class="wft">Get Licensed in 2 Weeks</div><p class="wfd">Accelerated one-on-one training gets you test-ready faster than any classroom program.</p></div>
+          </div>
+          <div class="why-feat rv d3">
+            <div class="wfi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="rgba(0,170,255,.8)" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+            <div><div class="wft">Competitive, Transparent Pricing</div><p class="wfd">No hidden fees. Honest, affordable CDL training with everything included to get you licensed.</p></div>
+          </div>
+          <div class="why-feat rv">
+            <div class="wfi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="rgba(0,170,255,.8)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><div class="wft">Serving All of Northern California</div><p class="wfd">Based in Stockton, serving Sacramento, Modesto, Lodi, Tracy, Elk Grove, Fairfield and beyond.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Earnings Potential -->
+  <section class="sec" style="background:var(--steel)">
+    <div style="text-align:center;max-width:560px;margin:0 auto">
+      <div class="sec-tag rv" style="justify-content:center">Earning Potential</div>
+      <h2 class="rv d1">What You'll Earn<br>After Getting Licensed</h2>
+      <p class="sec-lead rv d2" style="margin:0 auto">Commercial drivers in California earn some of the best wages in the country.</p>
+    </div>
+    <div class="earn-grid">
+      <div class="earn-card rv"><div class="earn-role">OTR Truck Driver</div><div class="earn-sal">$85K</div><div class="earn-period">Per Year</div><div class="earn-bar-wrap"><div class="earn-bar" data-w="85"></div></div></div>
+      <div class="earn-card rv d1"><div class="earn-role">Local Delivery Driver</div><div class="earn-sal">$65K</div><div class="earn-period">Per Year</div><div class="earn-bar-wrap"><div class="earn-bar" data-w="65"></div></div></div>
+      <div class="earn-card rv d2"><div class="earn-role">Owner-Operator</div><div class="earn-sal">$120K</div><div class="earn-period">Per Year</div><div class="earn-bar-wrap"><div class="earn-bar" data-w="100"></div></div></div>
+      <div class="earn-card rv d3"><div class="earn-role">Tanker / Hazmat</div><div class="earn-sal">$95K</div><div class="earn-period">Per Year</div><div class="earn-bar-wrap"><div class="earn-bar" data-w="95"></div></div></div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:.74rem;margin-top:1.4rem">Salary data based on California BLS averages and graduate reports. Individual results vary.</p>
+  </section>
+
+  <!-- Locations mini -->
+  <section class="sec" style="background:var(--ink)">
+    <div class="loc-grid">
+      <div>
+        <div class="sec-tag rv">Service Areas</div>
+        <h2 class="rv d1">We Train Drivers<br>Across California</h2>
+        <p class="sec-lead rv d2">Based in Stockton — serving students from across the entire Sacramento Valley and Central Valley region.</p>
+        <div class="loc-list">
+          <div class="loc-item rv"><div class="loc-dot" style="background:var(--gold);box-shadow:0 0 8px var(--gold)"></div><div class="loc-name">Stockton</div><div class="loc-sub">HQ — 1701 S. B Street</div></div>
+          <div class="loc-item rv d1"><div class="loc-dot"></div><div class="loc-name">Sacramento</div><div class="loc-sub">Service Area</div></div>
+          <div class="loc-item rv d2"><div class="loc-dot"></div><div class="loc-name">Modesto</div><div class="loc-sub">Service Area</div></div>
+          <div class="loc-item rv d3"><div class="loc-dot"></div><div class="loc-name">Lodi</div><div class="loc-sub">Service Area</div></div>
+          <div class="loc-item rv"><div class="loc-dot"></div><div class="loc-name">Tracy &bull; Elk Grove &bull; Fairfield &bull; Vacaville</div><div class="loc-sub">& More</div></div>
+        </div>
+        <button class="btn-p" style="margin-top:1.8rem" onclick="nav('location')">View All Locations</button>
+      </div>
+      <div class="map-ph rv">
+        <div class="map-grid-bg"></div>
+        <div class="map-pin pin-hq" style="top:42%;left:44%"><div class="pin-d"></div><div class="pin-label">Stockton HQ</div></div>
+        <div class="map-pin" style="top:22%;left:36%"><div class="pin-d"></div><div class="pin-label">Sacramento</div></div>
+        <div class="map-pin" style="top:58%;left:46%"><div class="pin-d"></div><div class="pin-label">Modesto</div></div>
+        <div class="map-pin" style="top:36%;left:55%"><div class="pin-d"></div><div class="pin-label">Lodi</div></div>
+        <div class="map-pin" style="top:50%;left:28%"><div class="pin-d"></div><div class="pin-label">Tracy</div></div>
+        <div class="map-pin" style="top:25%;left:18%"><div class="pin-d"></div><div class="pin-label">Fairfield</div></div>
+        <div class="map-pin" style="top:30%;left:62%"><div class="pin-d"></div><div class="pin-label">Elk Grove</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-sec">
+    <div class="sec-tag rv" style="justify-content:center">Get Started Today</div>
+    <h2 class="rv d1" style="position:relative;z-index:1">Your CDL Is<br>One Step Away</h2>
+    <p class="cta-lead rv d2" style="position:relative;z-index:1;color:var(--muted);font-size:1rem;max-width:480px;margin:0 auto 2rem;line-height:1.75">Fill out the form below and we'll contact you within 24 hours to discuss your training options, schedule, and pricing.</p>
+    <div class="cta-form rv d2"><input type="tel" placeholder="Your phone number" id="ctaPhone"><button onclick="ctaSubmit()">Get Called Back</button></div>
+    <div class="cta-btns rv d3">
+      <a href="tel:12094060591" class="btn-p">+1 (209) 406-0591</a>
+      <a href="tel:19162795774" class="btn-s">+1 (916) 279-5774</a>
+      <a href="mailto:ali@cacdlservices.com">ali@cacdlservices.com</a>
+    </div>
+    <p style="margin-top:1.8rem;font-size:.75rem;color:var(--muted);position:relative;z-index:1" class="rv">1701 South B Street, Stockton CA 95206 &nbsp;&bull;&nbsp; Mon&ndash;Fri 8AM&ndash;7PM &nbsp;&bull;&nbsp; Sat 10AM&ndash;3PM</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="ft-top">
+      <div>
+        <svg width="70" height="70" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="ft-brand-logo"><circle cx="60" cy="60" r="59" fill="#0d0d0d"/><circle cx="60" cy="60" r="55" fill="white"/><circle cx="60" cy="60" r="51" fill="#1b53c0"/><rect x="53" y="29" width="25" height="21" rx="3" fill="#c41e0e"/><rect x="56" y="32" width="13" height="10" rx="2" fill="#a8d4f5" opacity="0.9"/><rect x="57" y="24" width="17" height="7" rx="2" fill="#c41e0e"/><rect x="30" y="38" width="25" height="12" rx="2" fill="#c41e0e"/><rect x="75" y="42" width="6" height="8" rx="1" fill="#c41e0e"/><rect x="77" y="26" width="3" height="14" rx="1" fill="#aaa"/><circle cx="39" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="39" cy="52" r="2.5" fill="#666"/><circle cx="55" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="55" cy="52" r="2.5" fill="#666"/><circle cx="70" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="70" cy="52" r="2.5" fill="#666"/><text x="60" y="73" font-family="Arial Black,sans-serif" font-size="11" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1.5">CA CDL</text><text x="60" y="85" font-family="Arial,sans-serif" font-size="10" fill="#f5a623" text-anchor="middle">&#9733; &#9733; &#9733;</text><path id="taL70x70" d="M 16,57 A 44,44 0 0,1 104,57" fill="none"/><text font-family="Arial,sans-serif" font-size="6.2" fill="white" letter-spacing="1.3"><textPath href="#taL70x70" startOffset="9%">WWW.CACDLSERVICES.COM</textPath></text><path id="baL70x70" d="M 17,63 A 44,44 0 0,0 103,63" fill="none"/><text font-family="Arial,sans-serif" font-size="6.2" fill="white" letter-spacing="1"><textPath href="#baL70x70" startOffset="20%">(209) 406-0591</textPath></text></svg>
+        <div class="ft-brand-name">CA CDL <span>Services</span></div>
+        <p class="ft-tagline">California's most trusted CDL training school. Get licensed fast, start earning more.</p>
+        <a href="tel:12094060591" class="btn-p" style="font-size:.8rem;padding:10px 18px">+1 (209) 406-0591</a>
+      </div>
+      <div>
+        <div class="ft-col-title">Quick Links</div>
+        <ul class="ft-links">
+          <li><span onclick="nav('home')">Home</span></li>
+          <li><span onclick="nav('about')">About</span></li>
+          <li><span onclick="nav('classes')">Driving Classes</span></li>
+          <li><span onclick="nav('gallery')">Gallery</span></li>
+          <li><span onclick="nav('location')">Location</span></li>
+          <li><span onclick="nav('contact')">Contact</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-title">Programs</div>
+        <ul class="ft-links">
+          <li><span onclick="nav('classes')">Class A CDL</span></li>
+          <li><span onclick="nav('classes')">Class B CDL</span></li>
+          <li><span onclick="nav('classes')">Truck Rental</span></li>
+          <li><span onclick="nav('classes')">Job Placement</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-title">Contact</div>
+        <ul class="ft-links">
+          <li><a href="tel:12094060591">+1 (209) 406-0591</a></li>
+          <li><a href="tel:19162795774">+1 (916) 279-5774</a></li>
+          <li><a href="mailto:ali@cacdlservices.com">ali@cacdlservices.com</a></li>
+          <li><span>1701 S. B Street, Stockton CA 95206</span></li>
+          <li><span style="color:var(--muted)">Mon&ndash;Fri 8AM&ndash;7PM</span></li>
+          <li><span style="color:var(--muted)">Sat 10AM&ndash;3PM</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <div class="ft-copy">&copy; 2024 <span>CA CDL Services</span>. All rights reserved.</div>
+      <div class="ft-copy">1701 S. B Street, Stockton, CA 95206</div>
+    </div>
+  </footer>
+</div><!-- end page-home -->
+
+<!-- ═══════════════════════════════════
+     ABOUT PAGE
+═══════════════════════════════════ -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div class="about-hero-bg"></div>
+    <div style="position:relative;z-index:2">
+      <div class="sec-tag rv">About Us</div>
+      <h2 class="rv d1">California's Premier<br>CDL Training Service</h2>
+      <div class="about-split" style="margin-top:3rem">
+        <div>
+          <div class="about-img rv">
+            <img src="https://cacdlservices.com/wp-content/uploads/2024/02/trucking-school-5-1.png" alt="CA CDL Training School">
+            <div class="about-img-overlay"></div>
+          </div>
+          <div class="about-stats rv d1">
+            <div class="as-item"><div class="as-n">100%</div><div class="as-l">Pass Rate</div></div>
+            <div class="as-item"><div class="as-n">1,000+</div><div class="as-l">Students</div></div>
+            <div class="as-item"><div class="as-n">10+</div><div class="as-l">Years</div></div>
+            <div class="as-item"><div class="as-n">7 Days</div><div class="as-l">A Week</div></div>
+          </div>
+        </div>
+        <div class="rv d2">
+          <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:1.2rem">We Are a Truck Driving Training Service in Lodi, California</h2>
+          <p style="color:var(--muted);line-height:1.8;margin-bottom:1.2rem;font-size:.95rem">Begin your trucking career with truck driving training from Easy Truck Rental for CDL. Our affordable training offers complete preparation for obtaining a commercial truck driver's license.</p>
+          <p style="color:var(--muted);line-height:1.8;margin-bottom:1.2rem;font-size:.95rem">Receive your Class A, B, or Commercial driver's license from Easy Truck Rental for CDL, our truck driving training in Lodi, California. With several years of experience in the field, Pablo provides the highest passing rate percentage in the area.</p>
+          <p style="color:var(--muted);line-height:1.8;margin-bottom:2rem;font-size:.95rem">To provide the best possible truck driving training, our equipment is well-maintained for your use. Proudly serving the greater Bay Area and Central California.</p>
+          <div class="instructor-card rv">
+            <div class="inst-av">P</div>
+            <div>
+              <div class="inst-name">Pablo</div>
+              <div class="inst-title">Lead CDL Instructor & Founder</div>
+              <p class="inst-bio">With decades of real-world commercial driving experience, Pablo built Easy Truck Rental for CDL from the ground up with one mission: get every student licensed on their first attempt.</p>
+            </div>
+          </div>
+          <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
+            <button class="btn-p" onclick="nav('classes')">View Our Classes</button>
+            <button class="btn-s" onclick="nav('contact')">Contact Us</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="ft-top">
+      <div>
+        <svg width="70" height="70" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="ft-brand-logo"><circle cx="60" cy="60" r="59" fill="#0d0d0d"/><circle cx="60" cy="60" r="55" fill="white"/><circle cx="60" cy="60" r="51" fill="#1b53c0"/><rect x="53" y="29" width="25" height="21" rx="3" fill="#c41e0e"/><rect x="56" y="32" width="13" height="10" rx="2" fill="#a8d4f5" opacity="0.9"/><rect x="57" y="24" width="17" height="7" rx="2" fill="#c41e0e"/><rect x="30" y="38" width="25" height="12" rx="2" fill="#c41e0e"/><rect x="75" y="42" width="6" height="8" rx="1" fill="#c41e0e"/><rect x="77" y="26" width="3" height="14" rx="1" fill="#aaa"/><circle cx="39" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="39" cy="52" r="2.5" fill="#666"/><circle cx="55" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="55" cy="52" r="2.5" fill="#666"/><circle cx="70" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="70" cy="52" r="2.5" fill="#666"/><text x="60" y="73" font-family="Arial Black,sans-serif" font-size="11" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1.5">CA CDL</text><text x="60" y="85" font-family="Arial,sans-serif" font-size="10" fill="#f5a623" text-anchor="middle">&#9733; &#9733; &#9733;</text><path id="taL70x70" d="M 16,57 A 44,44 0 0,1 104,57" fill="none"/><text font-family="Arial,sans-serif" font-size="6.2" fill="white" letter-spacing="1.3"><textPath href="#taL70x70" startOffset="9%">WWW.CACDLSERVICES.COM</textPath></text><path id="baL70x70" d="M 17,63 A 44,44 0 0,0 103,63" fill="none"/><text font-family="Arial,sans-serif" font-size="6.2" fill="white" letter-spacing="1"><textPath href="#baL70x70" startOffset="20%">(209) 406-0591</textPath></text></svg>
+        <div class="ft-brand-name">CA CDL <span>Services</span></div>
+        <p class="ft-tagline">California's most trusted CDL training school.</p>
+        <a href="tel:12094060591" class="btn-p" style="font-size:.8rem;padding:10px 18px">+1 (209) 406-0591</a>
+      </div>
+      <div><div class="ft-col-title">Pages</div><ul class="ft-links"><li><span onclick="nav('home')">Home</span></li><li><span onclick="nav('about')">About</span></li><li><span onclick="nav('classes')">Driving Classes</span></li><li><span onclick="nav('gallery')">Gallery</span></li><li><span onclick="nav('location')">Location</span></li><li><span onclick="nav('contact')">Contact</span></li></ul></div>
+      <div><div class="ft-col-title">Contact</div><ul class="ft-links"><li><a href="tel:12094060591">+1 (209) 406-0591</a></li><li><a href="tel:19162795774">+1 (916) 279-5774</a></li><li><a href="mailto:ali@cacdlservices.com">ali@cacdlservices.com</a></li><li><span>1701 S. B Street, Stockton CA 95206</span></li></ul></div>
+      <div><div class="ft-col-title">Cities Served</div><ul class="ft-links"><li><span>Stockton</span></li><li><span>Sacramento</span></li><li><span>Modesto</span></li><li><span>Lodi</span></li><li><span>Tracy</span></li><li><span>Elk Grove</span></li></ul></div>
+    </div>
+    <div class="ft-bottom"><div class="ft-copy">&copy; 2024 <span>CA CDL Services</span>. All rights reserved.</div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════
+     DRIVING CLASSES PAGE
+═══════════════════════════════════ -->
+<div id="page-classes" class="page">
+  <div class="dc-hero">
+    <div class="dc-hero-bg"></div>
+    <div style="position:relative;z-index:2">
+      <div class="sec-tag rv">Programs</div>
+      <h2 class="rv d1">Driving Classes</h2>
+      <p style="color:var(--muted);max-width:560px;line-height:1.78;font-size:.95rem" class="rv d2">Start driving today with commercial truck driving training from Easy Truck Rental for CDL, in Stockton, California. Get your Class A or Class B license within a few days or one to two weeks.</p>
+      <img class="dc-hero-img rv d3" src="https://cacdlservices.com/wp-content/uploads/2024/02/driving-classes.jpg" alt="CDL Driving Classes">
+    </div>
+  </div>
+  <section class="sec" style="background:var(--steel)">
+    <div class="sec-tag rv">What We Teach</div>
+    <h2 class="rv d1">Affordable Commercial<br>Truck Driving Training</h2>
+    <p class="sec-lead rv d2">Classes are quick to get you in and out faster, with easy-to-drive trucks and a 100% success rate for first-time attendees. Since we are open seven days a week, we work with your schedule.</p>
+    <div class="classes-grid">
+      <div class="class-card rv">
+        <div class="class-badge">Most Popular</div>
+        <div class="class-title">Class A CDL License</div>
+        <p class="class-desc">Get your Class A license in two weeks by enrolling in our Class A driving program. One-on-one training for the California Class A CDL road test. M2 Freightliner with flatbed trailers.</p>
+        <ul class="class-features">
+          <li>Combination vehicles (tractor-trailers, semis)</li>
+          <li>One-on-one behind-the-wheel training</li>
+          <li>California DMV road test preparation</li>
+          <li>M2 Freightliner with flatbed trailers</li>
+          <li>Complete in as little as 2 weeks</li>
+        </ul>
+        <button class="btn-p" style="margin-top:1.5rem" onclick="nav('contact')">Enroll in Class A</button>
+      </div>
+      <div class="class-card rv d1">
+        <div class="class-badge">Class B</div>
+        <div class="class-title">Class B CDL License</div>
+        <p class="class-desc">Get your Class B license for straight trucks and single-vehicle commercial operations. Ideal for delivery, bus driving, and local routes across California.</p>
+        <ul class="class-features">
+          <li>Straight trucks and single commercial vehicles</li>
+          <li>Local and regional route options</li>
+          <li>One-on-one personalized instruction</li>
+          <li>100% first-attempt pass rate</li>
+          <li>Flexible timing — complete faster</li>
+        </ul>
+        <button class="btn-p" style="margin-top:1.5rem" onclick="nav('contact')">Enroll in Class B</button>
+      </div>
+      <div class="class-card rv d2">
+        <div class="class-badge">Rental</div>
+        <div class="class-title">Truck Rental for CDL Test</div>
+        <p class="class-desc">Our CDL rental trucks have helped people from all over the Greater Sacramento Valley and Foothills get their CDL drivers license. Perfect if you already know how to drive.</p>
+        <ul class="class-features">
+          <li>DOT-compliant, clean commercial trucks</li>
+          <li>Available for California DMV road tests</li>
+          <li>Serving Sacramento Valley & Foothills</li>
+          <li>Competitive daily rental rates</li>
+          <li>Instructor available on request</li>
+        </ul>
+        <button class="btn-p" style="margin-top:1.5rem" onclick="nav('contact')">Book a Truck</button>
+      </div>
+    </div>
+    <div class="pricing-note rv">
+      <div class="pn-title">Competitive Pricing</div>
+      <p class="pn-text">Depending on the number of hours required for training, prices will vary. Contact us today for a personalized quote based on your specific needs and schedule.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="tel:12094060591" class="btn-p">+1 (209) 406-0591</a>
+        <button class="btn-s" onclick="nav('contact')">Get a Quote</button>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="ft-top">
+      <div><svg width="70" height="70" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="ft-brand-logo"><circle cx="60" cy="60" r="59" fill="#0d0d0d"/><circle cx="60" cy="60" r="55" fill="white"/><circle cx="60" cy="60" r="51" fill="#1b53c0"/><rect x="53" y="29" width="25" height="21" rx="3" fill="#c41e0e"/><rect x="56" y="32" width="13" height="10" rx="2" fill="#a8d4f5" opacity="0.9"/><rect x="57" y="24" width="17" height="7" rx="2" fill="#c41e0e"/><rect x="30" y="38" width="25" height="12" rx="2" fill="#c41e0e"/><rect x="75" y="42" width="6" height="8" rx="1" fill="#c41e0e"/><rect x="77" y="26" width="3" height="14" rx="1" fill="#aaa"/><circle cx="39" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="39" cy="52" r="2.5" fill="#666"/><circle cx="55" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="55" cy="52" r="2.5" fill="#666"/><circle cx="70" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="70" cy="52" r="2.5" fill="#666"/><text x="60" y="73" font-family="Arial Black,sans-serif" font-size="11" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1.5">CA CDL</text><text x="60" y="85" font-family="Arial,sans-serif" font-size="10" fill="#f5a623" text-anchor="middle">&#9733; &#9733; &#9733;</text><path id="taL70x70" d="M 16,57 A 44,44 0 0,1 104,57" fill="none"/><text font-family="Arial,sans-serif" font-size="6.2" fill="white" letter-spacing="1.3"><textPath href="#taL70x70" startOffset="9%">WWW.CACDLSERVICES.COM</textPath></text><path id="baL70x70" d="M 17,63 A 44,44 0 0,0 103,63" fill="none"/><text font-family="Arial,sans-serif" font-size="6.2" fill="white" letter-spacing="1"><textPath href="#baL70x70" startOffset="20%">(209) 406-0591</textPath></text></svg><div class="ft-brand-name">CA CDL <span>Services</span></div><p class="ft-tagline">California's most trusted CDL training school.</p><a href="tel:12094060591" class="btn-p" style="font-size:.8rem;padding:10px 18px">+1 (209) 406-0591</a></div>
+      <div><div class="ft-col-title">Pages</div><ul class="ft-links"><li><span onclick="nav('home')">Home</span></li><li><span onclick="nav('about')">About</span></li><li><span onclick="nav('classes')">Driving Classes</span></li><li><span onclick="nav('gallery')">Gallery</span></li><li><span onclick="nav('location')">Location</span></li><li><span onclick="nav('contact')">Contact</span></li></ul></div>
+      <div><div class="ft-col-title">Contact</div><ul class="ft-links"><li><a href="tel:12094060591">+1 (209) 406-0591</a></li><li><a href="tel:19162795774">+1 (916) 279-5774</a></li><li><a href="mailto:ali@cacdlservices.com">ali@cacdlservices.com</a></li><li><span>1701 S. B Street, Stockton CA 95206</span></li></ul></div>
+      <div><div class="ft-col-title">Cities</div><ul class="ft-links"><li><span>Stockton</span></li><li><span>Sacramento</span></li><li><span>Modesto</span></li><li><span>Lodi</span></li><li><span>Tracy</span></li><li><span>Elk Grove</span></li></ul></div>
+    </div>
+    <div class="ft-bottom"><div class="ft-copy">&copy; 2024 <span>CA CDL Services</span>. All rights reserved.</div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════
+     GALLERY PAGE
+═══════════════════════════════════ -->
+<div id="page-gallery" class="page">
+  <div class="gallery-hero" style="padding-top:110px">
+    <div class="sec-tag rv" style="justify-content:center">Our Work</div>
+    <h2 class="rv d1">Gallery</h2>
+    <p style="color:var(--muted);max-width:480px;margin:0 auto;line-height:1.75;font-size:.95rem" class="rv d2">Real photos from our training sessions, trucks, and graduates across Northern California.</p>
+  </div>
+  <section class="sec" style="padding-top:0">
+    <div class="gallery-grid rv">
+      <div class="gallery-item" onclick="openLB(0)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-training-1-1-1.jpg" alt="CDL Training"><div class="gallery-overlay"><div class="go-label">CDL Training</div></div></div>
+      <div class="gallery-item" onclick="openLB(1)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-8.jpg" alt="Truck Driving School"><div class="gallery-overlay"><div class="go-label">Truck Driving School</div></div></div>
+      <div class="gallery-item" onclick="openLB(2)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-7.jpg" alt="Truck Driving School"><div class="gallery-overlay"><div class="go-label">Truck Driving School</div></div></div>
+      <div class="gallery-item" onclick="openLB(3)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-5.jpg" alt="CDL Training"><div class="gallery-overlay"><div class="go-label">CDL Training</div></div></div>
+      <div class="gallery-item" onclick="openLB(4)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-6.jpg" alt="Truck Driving"><div class="gallery-overlay"><div class="go-label">Truck Driving</div></div></div>
+      <div class="gallery-item" onclick="openLB(5)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-training-3.jpg" alt="CDL Training"><div class="gallery-overlay"><div class="go-label">CDL Training</div></div></div>
+      <div class="gallery-item" onclick="openLB(6)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-10.jpg" alt="Truck Driving School"><div class="gallery-overlay"><div class="go-label">Truck Driving School</div></div></div>
+      <div class="gallery-item" onclick="openLB(7)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-training-2-1.jpg" alt="CDL Training"><div class="gallery-overlay"><div class="go-label">CDL Training</div></div></div>
+      <div class="gallery-item" onclick="openLB(8)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-11.jpg" alt="Truck Driving School"><div class="gallery-overlay"><div class="go-label">Truck Driving School</div></div></div>
+      <div class="gallery-item" onclick="openLB(9)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-19.jpg" alt="CDL School"><div class="gallery-overlay"><div class="go-label">CDL School</div></div></div>
+      <div class="gallery-item" onclick="openLB(10)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-18.jpg" alt="Truck Driving"><div class="gallery-overlay"><div class="go-label">Truck Driving</div></div></div>
+      <div class="gallery-item" onclick="openLB(11)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-17.jpg" alt="CDL Training"><div class="gallery-overlay"><div class="go-label">CDL Training</div></div></div>
+      <div class="gallery-item" onclick="openLB(12)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-16.jpg" alt="Truck School"><div class="gallery-overlay"><div class="go-label">Truck School</div></div></div>
+      <div class="gallery-item" onclick="openLB(13)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-15.jpg" alt="CDL Training"><div class="gallery-overlay"><div class="go-label">CDL Training</div></div></div>
+      <div class="gallery-item" onclick="openLB(14)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-14.jpg" alt="Truck Driving"><div class="gallery-overlay"><div class="go-label">Truck Driving</div></div></div>
+      <div class="gallery-item" onclick="openLB(15)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-13.jpg" alt="CDL School"><div class="gallery-overlay"><div class="go-label">CDL School</div></div></div>
+      <div class="gallery-item" onclick="openLB(16)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-12.jpg" alt="Training"><div class="gallery-overlay"><div class="go-label">Training Session</div></div></div>
+      <div class="gallery-item" onclick="openLB(17)"><img src="https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-9.jpg" alt="Truck Driving School"><div class="gallery-overlay"><div class="go-label">Truck Driving School</div></div></div>
+    </div>
+  </section>
+  <footer>
+    <div class="ft-top">
+      <div><svg width="70" height="70" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="ft-brand-logo"><circle cx="60" cy="60" r="59" fill="#0d0d0d"/><circle cx="60" cy="60" r="55" fill="white"/><circle cx="60" cy="60" r="51" fill="#1b53c0"/><rect x="53" y="29" width="25" height="21" rx="3" fill="#c41e0e"/><rect x="56" y="32" width="13" height="10" rx="2" fill="#a8d4f5" opacity="0.9"/><rect x="57" y="24" width="17" height="7" rx="2" fill="#c41e0e"/><rect x="30" y="38" width="25" height="12" rx="2" fill="#c41e0e"/><rect x="75" y="42" width="6" height="8" rx="1" fill="#c41e0e"/><rect x="77" y="26" width="3" height="14" rx="1" fill="#aaa"/><circle cx="39" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="39" cy="52" r="2.5" fill="#666"/><circle cx="55" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="55" cy="52" r="2.5" fill="#666"/><circle cx="70" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="70" cy="52" r="2.5" fill="#666"/><text x="60" y="73" font-family="Arial Black,sans-serif" font-size="11" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1.5">CA CDL</text><text x="60" y="85" font-family="Arial,sans-serif" font-size="10" fill="#f5a623" text-anchor="middle">&#9733; &#9733; &#9733;</text><path id="taL70x70" d="M 16,57 A 44,44 0 0,1 104,57" fill="none"/><text font-family="Arial,sans-serif" font-size="6.2" fill="white" letter-spacing="1.3"><textPath href="#taL70x70" startOffset="9%">WWW.CACDLSERVICES.COM</textPath></text><path id="baL70x70" d="M 17,63 A 44,44 0 0,0 103,63" fill="none"/><text font-family="Arial,sans-serif" font-size="6.2" fill="white" letter-spacing="1"><textPath href="#baL70x70" startOffset="20%">(209) 406-0591</textPath></text></svg><div class="ft-brand-name">CA CDL <span>Services</span></div><p class="ft-tagline">California's most trusted CDL training school.</p><a href="tel:12094060591" class="btn-p" style="font-size:.8rem;padding:10px 18px">+1 (209) 406-0591</a></div>
+      <div><div class="ft-col-title">Pages</div><ul class="ft-links"><li><span onclick="nav('home')">Home</span></li><li><span onclick="nav('about')">About</span></li><li><span onclick="nav('classes')">Driving Classes</span></li><li><span onclick="nav('gallery')">Gallery</span></li><li><span onclick="nav('location')">Location</span></li><li><span onclick="nav('contact')">Contact</span></li></ul></div>
+      <div><div class="ft-col-title">Contact</div><ul class="ft-links"><li><a href="tel:12094060591">+1 (209) 406-0591</a></li><li><a href="tel:19162795774">+1 (916) 279-5774</a></li><li><a href="mailto:ali@cacdlservices.com">ali@cacdlservices.com</a></li><li><span>1701 S. B Street, Stockton CA 95206</span></li></ul></div>
+      <div><div class="ft-col-title">Cities</div><ul class="ft-links"><li><span>Stockton</span></li><li><span>Sacramento</span></li><li><span>Modesto</span></li><li><span>Lodi</span></li></ul></div>
+    </div>
+    <div class="ft-bottom"><div class="ft-copy">&copy; 2024 <span>CA CDL Services</span>. All rights reserved.</div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════
+     LOCATION PAGE
+═══════════════════════════════════ -->
+<div id="page-location" class="page">
+  <div class="location-hero">
+    <div class="sec-tag rv">Find Us</div>
+    <h2 class="rv d1">Location</h2>
+    <div class="location-split" style="margin-top:2.5rem">
+      <div>
+        <div class="loc-info">
+          <div class="loc-info-item rv">
+            <div class="lii-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor"/></svg></div>
+            <div><div class="lii-title">Address</div><div class="lii-text">1701 South B Street<br>Stockton, CA 95206</div></div>
+          </div>
+          <div class="loc-info-item rv d1">
+            <div class="lii-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.1 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.36 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.45-.45a2 2 0 012.11-.45c.907.34 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg></div>
+            <div><div class="lii-title">Phone Numbers</div><div class="lii-text"><a href="tel:12094060591">+1 (209) 406-0591</a><br><a href="tel:19162795774">+1 (916) 279-5774</a></div></div>
+          </div>
+          <div class="loc-info-item rv d2">
+            <div class="lii-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div><div class="lii-title">Email</div><div class="lii-text"><a href="mailto:ali@cacdlservices.com">ali@cacdlservices.com</a></div></div>
+          </div>
+          <div class="loc-info-item rv d3">
+            <div class="lii-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><div class="lii-title">Hours of Operation</div><div class="lii-text">Monday &ndash; Friday: 8:00 AM to 7:00 PM<br>Saturday: 10:00 AM to 3:00 PM<br>Sunday: Closed</div></div>
+          </div>
+        </div>
+        <div class="service-cities rv">
+          <div class="ft-col-title">Cities We Serve in Northern California</div>
+          <div class="cities-grid">
+            <div class="city-tag">Elk Grove</div>
+            <div class="city-tag">Fairfield</div>
+            <div class="city-tag">Livermore</div>
+            <div class="city-tag">Lodi</div>
+            <div class="city-tag">Manteca</div>
+            <div class="city-tag">Stockton</div>
+            <div class="city-tag">Sacramento</div>
+            <div class="city-tag">Tracy</div>
+            <div class="city-tag">Vacaville</div>
+            <div class="city-tag">Woodland</div>
+          </div>
+        </div>
+      </div>
+      <div class="rv d2">
+        <div class="map-embed">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3148.7!2d-121.31!3d37.95!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x809045f17be6b31d%3A0x3c2cae1ac7e5a90!2s1701%20S%20B%20St%2C%20Stockton%2C%20CA%2095206!5e0!3m2!1sen!2sus!4v1" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="https://maps.google.com/?q=1701+South+B+Street+Stockton+CA+95206" target="_blank" class="btn-p">Get Directions</a>
+          <a href="tel:12094060591" class="btn-s">+1 (209) 406-0591</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="ft-top">
+      <div><svg width="70" height="70" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="ft-brand-logo"><circle cx="60" cy="60" r="59" fill="#0d0d0d"/><circle cx="60" cy="60" r="55" fill="white"/><circle cx="60" cy="60" r="51" fill="#1b53c0"/><rect x="53" y="29" width="25" height="21" rx="3" fill="#c41e0e"/><rect x="56" y="32" width="13" height="10" rx="2" fill="#a8d4f5" opacity="0.9"/><rect x="57" y="24" width="17" height="7" rx="2" fill="#c41e0e"/><rect x="30" y="38" width="25" height="12" rx="2" fill="#c41e0e"/><rect x="75" y="42" width="6" height="8" rx="1" fill="#c41e0e"/><rect x="77" y="26" width="3" height="14" rx="1" fill="#aaa"/><circle cx="39" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="39" cy="52" r="2.5" fill="#666"/><circle cx="55" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="55" cy="52" r="2.5" fill="#666"/><circle cx="70" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="70" cy="52" r="2.5" fill="#666"/><text x="60" y="73" font-family="Arial Black,sans-serif" font-size="11" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1.5">CA CDL</text><text x="60" y="85" font-family="Arial,sans-serif" font-size="10" fill="#f5a623" text-anchor="middle">&#9733; &#9733; &#9733;</text><path id="taL70x70" d="M 16,57 A 44,44 0 0,1 104,57" fill="none"/><text font-family="Arial,sans-serif" font-size="6.2" fill="white" letter-spacing="1.3"><textPath href="#taL70x70" startOffset="9%">WWW.CACDLSERVICES.COM</textPath></text><path id="baL70x70" d="M 17,63 A 44,44 0 0,0 103,63" fill="none"/><text font-family="Arial,sans-serif" font-size="6.2" fill="white" letter-spacing="1"><textPath href="#baL70x70" startOffset="20%">(209) 406-0591</textPath></text></svg><div class="ft-brand-name">CA CDL <span>Services</span></div><p class="ft-tagline">California's most trusted CDL training school.</p><a href="tel:12094060591" class="btn-p" style="font-size:.8rem;padding:10px 18px">+1 (209) 406-0591</a></div>
+      <div><div class="ft-col-title">Pages</div><ul class="ft-links"><li><span onclick="nav('home')">Home</span></li><li><span onclick="nav('about')">About</span></li><li><span onclick="nav('classes')">Driving Classes</span></li><li><span onclick="nav('gallery')">Gallery</span></li><li><span onclick="nav('location')">Location</span></li><li><span onclick="nav('contact')">Contact</span></li></ul></div>
+      <div><div class="ft-col-title">Contact</div><ul class="ft-links"><li><a href="tel:12094060591">+1 (209) 406-0591</a></li><li><a href="tel:19162795774">+1 (916) 279-5774</a></li><li><a href="mailto:ali@cacdlservices.com">ali@cacdlservices.com</a></li><li><span>1701 S. B Street, Stockton CA 95206</span></li></ul></div>
+      <div><div class="ft-col-title">Cities</div><ul class="ft-links"><li><span>Stockton</span></li><li><span>Sacramento</span></li><li><span>Modesto</span></li><li><span>Lodi</span></li><li><span>Tracy</span></li></ul></div>
+    </div>
+    <div class="ft-bottom"><div class="ft-copy">&copy; 2024 <span>CA CDL Services</span>. All rights reserved.</div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════
+     CONTACT PAGE
+═══════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="contact-hero">
+    <div class="sec-tag rv">Reach Out</div>
+    <h2 class="rv d1">Contact Us</h2>
+    <div class="contact-split" style="margin-top:2.5rem">
+      <div>
+        <p style="color:var(--muted);line-height:1.78;font-size:.95rem;margin-bottom:2rem" class="rv">Do you have any questions about our Commercial Driving Training, Scheduling &amp; Cost? We'd love to hear from you. Reach out anytime and we'll get back to you promptly.</p>
+        <div class="contact-info">
+          <div class="ci-card rv">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.1 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.36 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.45-.45a2 2 0 012.11-.45c.907.34 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg></div>
+            <div><div class="ci-title">Phone Numbers</div><div class="ci-text"><a href="tel:12094060591">+1 (209) 406-0591</a><br><a href="tel:19162795774">+1 (916) 279-5774</a></div></div>
+          </div>
+          <div class="ci-card rv d1">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div><div class="ci-title">Email Address</div><div class="ci-text"><a href="mailto:ali@cacdlservices.com">ali@cacdlservices.com</a></div></div>
+          </div>
+          <div class="ci-card rv d2">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor"/></svg></div>
+            <div><div class="ci-title">Address</div><div class="ci-text">1701 South B Street<br>Stockton, CA 95206</div></div>
+          </div>
+          <div class="ci-card rv d3">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><div class="ci-title">Hours</div><div class="ci-text">Mon&ndash;Fri: 8:00 AM – 7:00 PM<br>Sat: 10:00 AM – 3:00 PM</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form rv d2">
+        <div class="form-title">Send a Message</div>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@email.com"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="(555) 000-0000"></div>
+        <div class="form-group"><label>Program of Interest</label>
+          <select>
+            <option value="">Select a program...</option>
+            <option>Class A CDL Training</option>
+            <option>Class B CDL Training</option>
+            <option>Truck Rental for CDL Test</option>
+            <option>Job Placement Assistance</option>
+            <option>General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your goals and schedule..."></textarea></div>
+        <button class="btn-p" style="width:100%;justify-content:center;font-size:.95rem" onclick="contactSubmit(this)">Send Message</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="ft-top">
+      <div><svg width="70" height="70" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="ft-brand-logo"><circle cx="60" cy="60" r="59" fill="#0d0d0d"/><circle cx="60" cy="60" r="55" fill="white"/><circle cx="60" cy="60" r="51" fill="#1b53c0"/><rect x="53" y="29" width="25" height="21" rx="3" fill="#c41e0e"/><rect x="56" y="32" width="13" height="10" rx="2" fill="#a8d4f5" opacity="0.9"/><rect x="57" y="24" width="17" height="7" rx="2" fill="#c41e0e"/><rect x="30" y="38" width="25" height="12" rx="2" fill="#c41e0e"/><rect x="75" y="42" width="6" height="8" rx="1" fill="#c41e0e"/><rect x="77" y="26" width="3" height="14" rx="1" fill="#aaa"/><circle cx="39" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="39" cy="52" r="2.5" fill="#666"/><circle cx="55" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="55" cy="52" r="2.5" fill="#666"/><circle cx="70" cy="52" r="6" fill="#111" stroke="white" stroke-width="1.5"/><circle cx="70" cy="52" r="2.5" fill="#666"/><text x="60" y="73" font-family="Arial Black,sans-serif" font-size="11" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1.5">CA CDL</text><text x="60" y="85" font-family="Arial,sans-serif" font-size="10" fill="#f5a623" text-anchor="middle">&#9733; &#9733; &#9733;</text><path id="taL70x70" d="M 16,57 A 44,44 0 0,1 104,57" fill="none"/><text font-family="Arial,sans-serif" font-size="6.2" fill="white" letter-spacing="1.3"><textPath href="#taL70x70" startOffset="9%">WWW.CACDLSERVICES.COM</textPath></text><path id="baL70x70" d="M 17,63 A 44,44 0 0,0 103,63" fill="none"/><text font-family="Arial,sans-serif" font-size="6.2" fill="white" letter-spacing="1"><textPath href="#baL70x70" startOffset="20%">(209) 406-0591</textPath></text></svg><div class="ft-brand-name">CA CDL <span>Services</span></div><p class="ft-tagline">California's most trusted CDL training school.</p><a href="tel:12094060591" class="btn-p" style="font-size:.8rem;padding:10px 18px">+1 (209) 406-0591</a></div>
+      <div><div class="ft-col-title">Pages</div><ul class="ft-links"><li><span onclick="nav('home')">Home</span></li><li><span onclick="nav('about')">About</span></li><li><span onclick="nav('classes')">Driving Classes</span></li><li><span onclick="nav('gallery')">Gallery</span></li><li><span onclick="nav('location')">Location</span></li><li><span onclick="nav('contact')">Contact</span></li></ul></div>
+      <div><div class="ft-col-title">Contact</div><ul class="ft-links"><li><a href="tel:12094060591">+1 (209) 406-0591</a></li><li><a href="tel:19162795774">+1 (916) 279-5774</a></li><li><a href="mailto:ali@cacdlservices.com">ali@cacdlservices.com</a></li><li><span>1701 S. B Street, Stockton CA 95206</span></li></ul></div>
+      <div><div class="ft-col-title">Cities</div><ul class="ft-links"><li><span>Stockton</span></li><li><span>Sacramento</span></li><li><span>Modesto</span></li><li><span>Lodi</span></li></ul></div>
+    </div>
+    <div class="ft-bottom"><div class="ft-copy">&copy; 2024 <span>CA CDL Services</span>. All rights reserved.</div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════ -->
+<script>
+// ── CURSOR
+const cur=document.getElementById('cur'),curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.gallery-item,.faq-q,.why-feat,.loc-item,.city-tag').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='5px';cur.style.height='5px';curR.style.width='50px';curR.style.height='50px'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';curR.style.width='34px';curR.style.height='34px'});
+});
+
+// ── PAGE NAVIGATION
+function nav(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  window.scrollTo(0,0);
+  document.getElementById('mobMenu').classList.remove('open');
+  document.querySelectorAll('[data-page]').forEach(a=>{
+    a.classList.toggle('active',a.dataset.page===page);
+  });
+  initReveal();
+  initCounters();
+  initBars();
+}
+
+// ── NAVBAR SCROLL
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',scrollY>60));
+
+// ── MOBILE MENU
+document.getElementById('ham').addEventListener('click',()=>document.getElementById('mobMenu').classList.add('open'));
+document.getElementById('mobClose').addEventListener('click',()=>document.getElementById('mobMenu').classList.remove('open'));
+
+// ── REVEAL
+function initReveal(){
+  document.querySelectorAll('.rv').forEach(el=>{
+    el.classList.remove('vis');
+  });
+  setTimeout(()=>{
+    const obs=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}});
+    },{threshold:.1});
+    document.querySelectorAll('.rv:not(.vis)').forEach(el=>obs.observe(el));
+  },50);
+}
+initReveal();
+
+// ── COUNTERS
+function initCounters(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el=e.target,target=parseInt(el.dataset.t),step=target/60;
+        let c=0;
+        const t=setInterval(()=>{c+=step;if(c>=target){c=target;clearInterval(t)}el.textContent=Math.floor(c)},28);
+        obs.unobserve(el);
+      }
+    });
+  },{threshold:.5});
+  document.querySelectorAll('.counter').forEach(el=>obs.observe(el));
+}
+initCounters();
+
+// ── EARNINGS BARS
+function initBars(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';obs.unobserve(e.target)}
+    });
+  },{threshold:.3});
+  document.querySelectorAll('.earn-bar').forEach(b=>obs.observe(b));
+}
+initBars();
+
+// ── FAQ
+document.addEventListener('click',e=>{
+  const q=e.target.closest('.faq-q');
+  if(!q)return;
+  const item=q.parentElement,wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+});
+
+// ── COUNTDOWN
+function updateCD(){
+  const now=new Date(),t=new Date();
+  t.setDate(now.getDate()+((1-now.getDay()+7)%7||7));
+  t.setHours(8,0,0,0);
+  const diff=t-now;
+  const f=n=>String(n).padStart(2,'0');
+  document.querySelectorAll('#cd-days').forEach(el=>el.textContent=f(Math.floor(diff/86400000)));
+  document.querySelectorAll('#cd-hours').forEach(el=>el.textContent=f(Math.floor((diff%86400000)/3600000)));
+  document.querySelectorAll('#cd-mins').forEach(el=>el.textContent=f(Math.floor((diff%3600000)/60000)));
+  document.querySelectorAll('#cd-secs').forEach(el=>el.textContent=f(Math.floor((diff%60000)/1000)));
+}
+updateCD();setInterval(updateCD,1000);
+
+// ── CTA FORM
+function ctaSubmit(){
+  const input=document.getElementById('ctaPhone'),val=input.value.trim();
+  const btn=input.nextElementSibling;
+  if(val.length<7){input.style.borderColor='#f87171';setTimeout(()=>input.style.borderColor='',2000);return}
+  btn.textContent='We will call you soon!';btn.style.background='#22c55e';input.value='';
+  setTimeout(()=>{btn.textContent='Get Called Back';btn.style.background=''},5000);
+}
+
+// ── CONTACT FORM
+function contactSubmit(btn){
+  const orig=btn.textContent;
+  btn.textContent='Message Sent! We will be in touch.';btn.style.background='#22c55e';
+  setTimeout(()=>{btn.textContent=orig;btn.style.background=''},5000);
+}
+
+// ── GALLERY LIGHTBOX
+const galleryImgs=[
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-training-1-1-1.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-8.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-7.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-5.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-6.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-training-3.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-10.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-training-2-1.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-11.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-19.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-18.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-17.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-16.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-15.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-14.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-13.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-12.jpg',
+  'https://cacdlservices.com/wp-content/uploads/2024/02/gallery-truck-driving-school-9.jpg'
+];
+let lbIdx=0;
+function openLB(i){lbIdx=i;document.getElementById('lbImg').src=galleryImgs[i];document.getElementById('lightbox').classList.add('open')}
+function closeLB(){document.getElementById('lightbox').classList.remove('open')}
+function lbNav(d){lbIdx=(lbIdx+d+galleryImgs.length)%galleryImgs.length;document.getElementById('lbImg').src=galleryImgs[lbIdx]}
+document.getElementById('lightbox').addEventListener('click',e=>{if(e.target===document.getElementById('lightbox'))closeLB()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')lbNav(1);if(e.key==='ArrowLeft')lbNav(-1)});
+</script>
+</body>
+</html>
